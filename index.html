@@ -1732,7 +1732,7 @@ document.addEventListener('click',e=>{let a=e.target.closest('a[href^="#item-"]'
 onpopstate=()=>{let h=history.state;if(!h)return;tab=h.tab;dir=h.dir;col=h.col;gridQ=h.gridQ;fields.forEach((i,k)=>$(i).value=h.fields[k]);render();let b=document.querySelector('#out .box');if(b)b.scrollLeft=h.left||0;document.links[h.focus]?.focus({preventScroll:true});scrollTo(0,h.y)}
 $('reset').onclick=()=>{gridQ='';$('query').value='';$('item').selectedIndex=$('shop').selectedIndex=$('currency').selectedIndex=0;col=dir=1;$('event').checked=false;$('rate').value=3300;$('ref').selectedIndex=0;go(7)}
 $('close').onclick=()=>$('dlg').close()
-document.oninput=e=>{if(e.target.id==='gq'){gridQ=e.target.value.trim();filterGrid();return}if(e.target.id==='query')$('item').selectedIndex=0;if(e.target.id==='item')$('query').value='';render()}
+document.oninput=e=>{if(e.target.id==='shopMenu')return;if(e.target.id==='gq'){gridQ=e.target.value.trim();filterGrid();return}if(e.target.id==='query')$('item').selectedIndex=0;if(e.target.id==='item')$('query').value='';render()}
 let start='';try{start=decodeURIComponent(location.hash.slice(6).replace(/%(?![0-9a-f]{2})/ig,'%25'))}catch{};tab=location.hash.startsWith('#item-')&&names.includes(start)?0:location.hash.startsWith('#tab-')&&tabs[+location.hash.slice(5)]?+location.hash.slice(5):7
 pick(tab?'全部道具':names.includes(start)?start:'同伴召喚券');save()
 </script></html>
