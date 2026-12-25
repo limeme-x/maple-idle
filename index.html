@@ -1,0 +1,1738 @@
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name=viewport content="width=device-width,initial-scale=1"><title>楓之谷放置版 · 商城比價</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#172c44;font:15px/1.6 "Microsoft JhengHei",system-ui;font-variant-numeric:tabular-nums}header{background:#132941;color:white;border-bottom:4px solid #31c2a7}section,main{max-width:1260px;margin:auto;padding:22px}h1,h2,p{margin:4px 0 12px}h1{font-size:28px}h2{font-size:19px}header small{color:#88e0cf;letter-spacing:2px}nav,.bar,.cards{display:flex;align-items:center;gap:10px;flex-wrap:wrap}button,select,input{font:inherit;color:inherit;padding:8px 12px;border:1px solid #ced9e6;border-radius:9px;background:white;max-width:100%}button,summary,select{cursor:pointer}nav button{background:#233f5e;border:0}button.on{color:#102b40;background:#83e4d1}button:hover{box-shadow:0 0 0 2px #29ada4}label{font-size:13px;color:#49647d}input[type=checkbox]{accent-color:#03786e;width:17px;height:17px;vertical-align:middle}.panel,details,.box{background:white;border:1px solid #dae3ec;border-radius:14px;margin:14px 0;padding:16px}summary{font-weight:bold}.cards button{flex:1;min-width:150px;text-align:left;padding:14px}.cards b{display:block;font-size:24px}.box{overflow:auto;padding:0}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right}td,th{border-bottom:1px solid #e9eef5;padding:11px 14px}td:first-child,th:first-child{text-align:left}th{background:#e6edf4;font-size:13px;color:#456079}small,.hint{color:#536b83;font-size:13px}td small{display:block}.good{color:#007365}.bad{color:#b55228}strong{color:#1266a7}.money{font-weight:bold}dialog{max-width:min(620px,94vw);border:none;border-radius:18px;padding:24px;color:inherit}dialog::backdrop{background:#122c46aa}#close{float:right}.bar{margin:12px 0}#query{width:185px}#rate{width:94px}a{color:#186aa4}button.link{color:#13699d;padding:4px 8px}footer{padding:10px;color:#556b81} #more{display:none}@media(max-width:650px){#more{display:block}#filters:not(.expanded) select{display:none}#query{flex:1;min-width:110px}#filters{gap:5px}.bar{margin:7px 0}nav button{font-size:13px}header p{font-size:12px}main,section{padding:12px}h1{font-size:22px}.cards button{min-width:95px;padding:7px;font-size:12px}.cards b{font-size:16px}td,th{padding:9px}td:first-child,th:first-child{position:sticky;left:0;background:white;max-width:145px;white-space:normal}nav{gap:6px}nav button{padding:6px 10px}}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:13px;margin:16px 0}
+.tile{display:flex;flex-direction:column;text-align:center;align-items:center;gap:6px;padding:14px 8px;background:linear-gradient(#e6f2fa,#fff 60%);border:1px solid #c5d7e7;border-radius:16px;box-shadow:0 3px 0 #dce6ef;color:#183858;text-decoration:none;font-weight:bold}
+.tile:hover{border-color:#098375;transform:translateY(-2px)}.tile strong{font-size:18px;margin-top:auto}.tile small{font-weight:500}
+.icon{display:inline-block;flex:none;width:36px;height:36px;border-radius:10px;background-repeat:no-repeat;background-color:#53657c;box-shadow:0 0 0 2px white,0 0 0 3px #c3d6e2}
+.tile .icon{width:72px;height:72px;border-radius:18px;margin:6px}
+.jump{display:inline-flex;align-items:center;gap:9px;font-weight:bold;text-decoration:none;color:#12547f;white-space:normal;max-width:230px}.jump:hover{text-decoration:underline}
+.star{color:#995600;font-size:18px}.low td{background:#e1f7e9!important}.high td{background:#ffe8e5!important}
+th button{background:none;padding:0;border:none;font-weight:bold;white-space:nowrap}.hero{background:#123e52;color:white;border-radius:14px;padding:15px 18px;margin:12px 0}.hero b{color:#83efda;font-size:19px}.hero small{color:#d3eef9}
+#sort{display:none}td{padding:10px}td:first-child{white-space:normal;min-width:150px}th{padding:12px 10px}
+@media(max-width:650px){.grid{grid-template-columns:repeat(2,1fr);gap:9px}.tile{font-size:14px}.tile strong{font-size:16px}.jump{gap:6px;font-size:13px}.icon{width:29px;height:29px}td:first-child{min-width:125px}td{padding:8px}.hero b{font-size:16px}}
+aside{background:#dceff1;border-bottom:1px solid #b4d7db}aside section{padding-block:13px}aside nav button{background:white;color:#17465a;font-size:14px;padding:8px}aside button.on{background:#086d6b;color:white}nav b{font-size:14px}nav button.on{box-shadow:inset 0 -3px #eba738}nav button.special:not(.on){color:#924330;background:#fff3e7}
+#mobile{display:none}.icon{box-shadow:none;background:transparent;vertical-align:middle}.icon svg{width:100%;height:100%;display:block}.shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}.product{display:flex;flex-direction:column;align-items:stretch;gap:9px;text-align:center;background:linear-gradient(#e1f1ff,white 52%);border:1px solid #cddfee;border-radius:16px;box-shadow:0 3px 0 #dce6ef;padding:12px;overflow-wrap:anywhere}.product .icon{width:56px;height:56px}.product .jump{flex-direction:column;gap:4px;max-width:none}.product .jump:hover{color:#047869}.product strong{margin-top:auto}.product .link{font-size:13px}.product small{line-height:1.45}.product .badge{background:#ffffffba;width:fit-content;align-self:center;border-radius:20px;padding:3px 12px;color:#345672;font-size:13px}.product .extra{font-size:13px}header section{padding-block:16px}header h1{margin:5px 0}header p{font-size:13px;color:#d6e4f8}
+@media(max-width:900px){#mobile{display:flex;align-items:center;justify-content:center;font-size:16px}#shops{display:none}aside section{padding:8px}#shopMenu{width:70%}#nav b{display:none}.shopgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product{padding:8px;font-size:14px}.product .jump{font-size:14px}header h1{font-size:20px}}
+</style>
+<header><section><small>MAPLE IDLE　 /　非官方玩家工具</small><h1>楓之谷放置版 · 商城比價</h1><p>2026.12.24 資料快照　·　8 個專區　·　105 筆商品與 8 組儲值　·　非即時庫存</p><nav aria-label="比價工具" id=nav></nav></section></header><aside><section><nav aria-label="遊戲商店" id=shops></nav><label id=mobile>遊戲商店　<select id=shopMenu onchange="if(this.value)go(+this.value)"></select></label></section></aside>
+<main><div class=bar><label><input type=checkbox id=event> 平均價含活動</label><label>藍鑽基準 <select id=ref><option>限購均價（缺時採估值）</option><option>藍鑽直購最低</option><option>大量參考價</option></select></label><label>15 萬藍鑽 NT$ <input type=number id=rate value=3300 min=1></label><button id=reset>重設</button></div>
+<div class=bar id=filters><input id=query placeholder="搜尋道具或商品"><select id=item aria-label="道具"></select><button id=more onclick="document.getElementById('filters').classList.toggle('expanded')">篩選</button><select id=shop aria-label="商店"></select><select id=currency aria-label="支付方式"></select><select id=sort aria-label="排序"></select></div>
+<div id=back></div><div id=out></div><details><summary>怎麼算？　基準、分類與限制</summary>
+<p>每週 × 4，每月 × 1。月均價 = 限購月總成本 ÷ 月總件數。活動切換只影響當期各幣別的平均，按完整週期模擬。角色終身、無限、大量不計入平均。只篩選畫面不改變基準，最低價包含活動。限購顯示原始上限，忽略截圖帳號已購次數。</p>
+<p>一般商店月供應量達相同幣別常規週月專區的 3 倍列大量。缺少常規供應基準時不推測分類。大量參考價取大量和無限的最低價。隨機箱採箱價除以期望張數。複合包按獨立常駐單品價值比例分攤，分攤結果可比價，但不回填估值來源。</p>
+<p>價差 = 單價 − 基準。百分比 = 價差 ÷ 基準。藍鑽基準只比較同道具藍鑽直接售價。紅鑽與雪花按商店兌換率另列等值，不混入藍鑽均價。無常規供應可對照時，依已知週月上限計算，保留大量分類待判。缺限購均價時另標實際來源。世界 BOSS 與競技場用常駐每週限購商品反推代幣價值，僅供估值。沒有獨立對照的商品不參與效益排行。小額數值僅顯示時取近似值。</p>
+<p>不含廣告、儲值、未解鎖及指定排除商品。活動時間以拍攝時為準。內容與圖示僅供參考，實際供應、限購和活動日期以遊戲內公告為準。</p></details>
+<footer><button onclick="go(6)">估值與資料檢查</button>　玩家自製 · 與遊戲官方無關 · 圖示為自製示意圖</footer></footer></main>
+<dialog id=dlg><button id=close>關閉</button><div id=detail></div></dialog>
+<script>
+const raw=[
+ {
+  "i": 0,
+  "n": "每月武器召喚禮包",
+  "s": "每月禮包",
+  "z": "武器召喚券",
+  "q": 250.0,
+  "c": "藍鑽",
+  "p": 3000,
+  "l": "每月",
+  "h": 10,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 1,
+  "n": "每月武器強化石禮包",
+  "s": "每月禮包",
+  "z": "武器強化石",
+  "q": 120000.0,
+  "c": "藍鑽",
+  "p": 3000,
+  "l": "每月",
+  "h": 10,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 2,
+  "n": "每月同伴召喚禮包",
+  "s": "每月禮包",
+  "z": "同伴召喚券",
+  "q": 100.0,
+  "c": "藍鑽",
+  "p": 3000,
+  "l": "每月",
+  "h": 10,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 3,
+  "n": "每月名譽勳章禮包",
+  "s": "每月禮包",
+  "z": "名譽勳章",
+  "q": 3500.0,
+  "c": "藍鑽",
+  "p": 3000,
+  "l": "每月",
+  "h": 10,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 4,
+  "n": "每月咒文的痕跡禮包",
+  "s": "每月禮包",
+  "z": "咒文的痕跡",
+  "q": 3000.0,
+  "c": "藍鑽",
+  "p": 3000,
+  "l": "每月",
+  "h": 10,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 5,
+  "n": "每月星力卷軸禮包",
+  "s": "每月禮包",
+  "z": "星力強化卷軸",
+  "q": 10.0,
+  "c": "藍鑽",
+  "p": 3000,
+  "l": "每月",
+  "h": 10,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 6,
+  "n": "每月奇幻方塊禮包",
+  "s": "每月禮包",
+  "z": "奇幻方塊",
+  "q": 5.0,
+  "c": "藍鑽",
+  "p": 3000,
+  "l": "每月",
+  "h": 10,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 7,
+  "n": "每月附加方塊禮包",
+  "s": "每月禮包",
+  "z": "附加方塊",
+  "q": 5.0,
+  "c": "藍鑽",
+  "p": 6000,
+  "l": "每月",
+  "h": 10,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 8,
+  "n": "每月記憶卷軸禮包",
+  "s": "每月禮包",
+  "z": "記憶卷軸",
+  "q": 10.0,
+  "c": "藍鑽",
+  "p": 3000,
+  "l": "每月",
+  "h": 10,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 9,
+  "n": "每月楓幣禮包",
+  "s": "每月禮包",
+  "z": "楓幣",
+  "q": 1000000.0,
+  "c": "藍鑽",
+  "p": 3000,
+  "l": "每月",
+  "h": 10,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 10,
+  "n": "每月旅程氣息禮包",
+  "s": "每月禮包",
+  "z": "旅程氣息",
+  "q": 5.0,
+  "c": "藍鑽",
+  "p": 3000,
+  "l": "每月",
+  "h": 10,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 11,
+  "n": "每月裝備副屬性轉換石",
+  "s": "每月禮包",
+  "z": "裝備副屬性轉換石",
+  "q": 500.0,
+  "c": "藍鑽",
+  "p": 3000,
+  "l": "每月",
+  "h": 10,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 12,
+  "n": "每月頂級魔法賦予袋禮包",
+  "s": "每月禮包",
+  "z": "頂級魔法賦予袋",
+  "q": 5.0,
+  "c": "藍鑽",
+  "p": 6000,
+  "l": "每月",
+  "h": 10,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 13,
+  "n": "每月遺物箱禮包",
+  "s": "每月禮包",
+  "z": "遺物箱",
+  "q": 3.0,
+  "c": "藍鑽",
+  "p": 3000,
+  "l": "每月",
+  "h": 10,
+  "e": false,
+  "extra": 10000,
+  "odds": []
+ },
+ {
+  "i": 14,
+  "n": "菁英召喚禮包",
+  "s": "禮包",
+  "z": "菁英怪物召喚點數",
+  "q": 4000.0,
+  "c": "藍鑽",
+  "p": 6000,
+  "l": "每週",
+  "h": 10,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 15,
+  "n": "武器召喚券禮包",
+  "s": "禮包",
+  "z": "武器召喚券",
+  "q": 420.0,
+  "c": "藍鑽",
+  "p": 6000,
+  "l": "每週",
+  "h": 5,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 16,
+  "n": "武器強化石禮包",
+  "s": "禮包",
+  "z": "武器強化石",
+  "q": 450000.0,
+  "c": "藍鑽",
+  "p": 15000,
+  "l": "每週",
+  "h": 10,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 17,
+  "n": "同伴召喚券禮包",
+  "s": "禮包",
+  "z": "同伴召喚券",
+  "q": 170.0,
+  "c": "藍鑽",
+  "p": 6000,
+  "l": "每週",
+  "h": 5,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 18,
+  "n": "經驗值加速器禮包",
+  "s": "禮包",
+  "z": "經驗值加速器（100%）",
+  "q": 25.0,
+  "c": "藍鑽",
+  "p": 6000,
+  "l": "每週",
+  "h": 5,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 19,
+  "n": "時間縮短券禮包",
+  "s": "禮包",
+  "z": "時間縮短券（1分鐘）",
+  "q": 1000.0,
+  "c": "藍鑽",
+  "p": 3000,
+  "l": "每週",
+  "h": 5,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 20,
+  "n": "名譽勳章禮包",
+  "s": "禮包",
+  "z": "名譽勳章",
+  "q": 10000.0,
+  "c": "藍鑽",
+  "p": 10500,
+  "l": "每週",
+  "h": 15,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 21,
+  "n": "咒文的痕跡禮包",
+  "s": "禮包",
+  "z": "咒文的痕跡",
+  "q": 10000.0,
+  "c": "藍鑽",
+  "p": 10500,
+  "l": "每週",
+  "h": 15,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 22,
+  "n": "星力卷軸禮包",
+  "s": "禮包",
+  "z": "星力強化卷軸",
+  "q": 60.0,
+  "c": "藍鑽",
+  "p": 21000,
+  "l": "每週",
+  "h": 10,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 23,
+  "n": "奇幻方塊禮包",
+  "s": "禮包",
+  "z": "奇幻方塊",
+  "q": 30.0,
+  "c": "藍鑽",
+  "p": 21000,
+  "l": "每週",
+  "h": 10,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 24,
+  "n": "附加方塊禮包",
+  "s": "禮包",
+  "z": "附加方塊",
+  "q": 15.0,
+  "c": "藍鑽",
+  "p": 21000,
+  "l": "每週",
+  "h": 10,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 25,
+  "n": "記憶卷軸禮包",
+  "s": "禮包",
+  "z": "記憶卷軸",
+  "q": 18.0,
+  "c": "藍鑽",
+  "p": 6000,
+  "l": "每週",
+  "h": 20,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 26,
+  "n": "遺物箱禮包",
+  "s": "禮包",
+  "z": "遺物箱",
+  "q": 6.0,
+  "c": "藍鑽",
+  "p": 6000,
+  "l": "每週",
+  "h": 5,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 27,
+  "n": "快速狩獵禮包",
+  "s": "禮包",
+  "z": "快速狩獵券",
+  "q": 12.0,
+  "c": "藍鑽",
+  "p": 6000,
+  "l": "每週",
+  "h": 3,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 28,
+  "n": "楓幣禮包",
+  "s": "禮包",
+  "z": "楓幣",
+  "q": 1500000.0,
+  "c": "藍鑽",
+  "p": 6000,
+  "l": "每週",
+  "h": 50,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 29,
+  "n": "旅程箱鑰匙",
+  "s": "禮包",
+  "z": "旅程箱鑰匙",
+  "q": 3.0,
+  "c": "藍鑽",
+  "p": 6000,
+  "l": "每週",
+  "h": 30,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 30,
+  "n": "旅程氣息禮包",
+  "s": "禮包",
+  "z": "旅程氣息",
+  "q": 30.0,
+  "c": "藍鑽",
+  "p": 21000,
+  "l": "每週",
+  "h": 10,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 31,
+  "n": "裝備副屬性轉換石禮包",
+  "s": "禮包",
+  "z": "裝備副屬性轉換石",
+  "q": 3000.0,
+  "c": "藍鑽",
+  "p": 21000,
+  "l": "每週",
+  "h": 3,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 32,
+  "n": "頂級魔法賦予袋禮包",
+  "s": "禮包",
+  "z": "頂級魔法賦予袋",
+  "q": 15.0,
+  "c": "藍鑽",
+  "p": 21000,
+  "l": "每週",
+  "h": 10,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 33,
+  "n": "勇士之力禮包",
+  "s": "禮包",
+  "z": "勇士之力",
+  "q": 8.0,
+  "c": "藍鑽",
+  "p": 6000,
+  "l": "每週",
+  "h": 3,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 34,
+  "n": "名譽勳章",
+  "s": "一般商店",
+  "z": "名譽勳章",
+  "q": 1000.0,
+  "c": "紅鑽",
+  "p": 1500,
+  "l": "每週",
+  "h": 5,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 35,
+  "n": "神祕武器召喚券箱",
+  "s": "一般商店",
+  "z": "武器召喚券",
+  "q": 159.5,
+  "c": "藍鑽",
+  "p": 3000,
+  "l": "無限",
+  "h": 0,
+  "e": false,
+  "extra": 0,
+  "odds": [
+   [
+    50,
+    27.0
+   ],
+   [
+    100,
+    35.0
+   ],
+   [
+    200,
+    20.0
+   ],
+   [
+    300,
+    12.0
+   ],
+   [
+    500,
+    5.0
+   ],
+   [
+    1000,
+    1.0
+   ]
+  ]
+ },
+ {
+  "i": 36,
+  "n": "神祕同伴召喚券箱",
+  "s": "一般商店",
+  "z": "同伴召喚券",
+  "q": 130.5,
+  "c": "藍鑽",
+  "p": 6000,
+  "l": "無限",
+  "h": 0,
+  "e": false,
+  "extra": 0,
+  "odds": [
+   [
+    50,
+    30.0
+   ],
+   [
+    100,
+    40.0
+   ],
+   [
+    200,
+    20.0
+   ],
+   [
+    300,
+    8.5
+   ],
+   [
+    500,
+    1.0
+   ],
+   [
+    1000,
+    0.5
+   ]
+  ]
+ },
+ {
+  "i": 37,
+  "n": "菁英怪物召喚點數",
+  "s": "一般商店",
+  "z": "菁英怪物召喚點數",
+  "q": 750.0,
+  "c": "藍鑽",
+  "p": 1500,
+  "l": "每週",
+  "h": 50,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 38,
+  "n": "紅鑽",
+  "s": "一般商店",
+  "z": "紅鑽",
+  "q": 1500.0,
+  "c": "藍鑽",
+  "p": 1500,
+  "l": "無限",
+  "h": 0,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 39,
+  "n": "武器強化石",
+  "s": "一般商店",
+  "z": "武器強化石",
+  "q": 60000.0,
+  "c": "藍鑽",
+  "p": 3000,
+  "l": "無限",
+  "h": 0,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 40,
+  "n": "經驗值加速器（100%）",
+  "s": "一般商店",
+  "z": "經驗值加速器（100%）",
+  "q": 4.0,
+  "c": "藍鑽",
+  "p": 1500,
+  "l": "每週",
+  "h": 50,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 41,
+  "n": "名譽勳章",
+  "s": "一般商店",
+  "z": "名譽勳章",
+  "q": 2000.0,
+  "c": "藍鑽",
+  "p": 3000,
+  "l": "無限",
+  "h": 0,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 42,
+  "n": "咒文的痕跡",
+  "s": "一般商店",
+  "z": "咒文的痕跡",
+  "q": 2000.0,
+  "c": "藍鑽",
+  "p": 3000,
+  "l": "無限",
+  "h": 0,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 43,
+  "n": "星力強化卷軸",
+  "s": "一般商店",
+  "z": "星力強化卷軸",
+  "q": 12.0,
+  "c": "藍鑽",
+  "p": 6000,
+  "l": "無限",
+  "h": 0,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 44,
+  "n": "奇幻方塊",
+  "s": "一般商店",
+  "z": "奇幻方塊",
+  "q": 3.0,
+  "c": "藍鑽",
+  "p": 3000,
+  "l": "無限",
+  "h": 0,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 45,
+  "n": "附加方塊",
+  "s": "一般商店",
+  "z": "附加方塊",
+  "q": 3.0,
+  "c": "藍鑽",
+  "p": 6000,
+  "l": "每週",
+  "h": 100,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 46,
+  "n": "記憶卷軸",
+  "s": "一般商店",
+  "z": "記憶卷軸",
+  "q": 3.0,
+  "c": "藍鑽",
+  "p": 1500,
+  "l": "無限",
+  "h": 0,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 47,
+  "n": "遺物箱",
+  "s": "一般商店",
+  "z": "遺物箱",
+  "q": 1.0,
+  "c": "藍鑽",
+  "p": 1500,
+  "l": "每週",
+  "h": 300,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 48,
+  "n": "快速狩獵券",
+  "s": "一般商店",
+  "z": "快速狩獵券",
+  "q": 2.0,
+  "c": "藍鑽",
+  "p": 1500,
+  "l": "每週",
+  "h": 20,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 49,
+  "n": "遺物強化石",
+  "s": "一般商店",
+  "z": "遺物強化石",
+  "q": 10000.0,
+  "c": "藍鑽",
+  "p": 1500,
+  "l": "無限",
+  "h": 0,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 50,
+  "n": "時間縮短券（1分鐘）",
+  "s": "一般商店",
+  "z": "時間縮短券（1分鐘）",
+  "q": 200.0,
+  "c": "藍鑽",
+  "p": 1500,
+  "l": "無限",
+  "h": 0,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 51,
+  "n": "頂級魔法賦予袋",
+  "s": "一般商店",
+  "z": "頂級魔法賦予袋",
+  "q": 3.0,
+  "c": "藍鑽",
+  "p": 6000,
+  "l": "每週",
+  "h": 100,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 52,
+  "n": "旅程氣息",
+  "s": "一般商店",
+  "z": "旅程氣息",
+  "q": 3.0,
+  "c": "藍鑽",
+  "p": 3000,
+  "l": "無限",
+  "h": 0,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 53,
+  "n": "探險票券",
+  "s": "一般商店",
+  "z": "探險票券",
+  "q": 1.0,
+  "c": "藍鑽",
+  "p": 3000,
+  "l": "每週",
+  "h": 3,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 54,
+  "n": "旅程箱鑰匙",
+  "s": "一般商店",
+  "z": "旅程箱鑰匙",
+  "q": 2.0,
+  "c": "藍鑽",
+  "p": 6000,
+  "l": "角色",
+  "h": 300,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 55,
+  "n": "BOSS突襲入場券",
+  "s": "一般商店",
+  "z": "BOSS突襲入場券",
+  "q": 1.0,
+  "c": "藍鑽",
+  "p": 3000,
+  "l": "每月",
+  "h": 15,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 56,
+  "n": "BOSS突襲入場券",
+  "s": "一般商店",
+  "z": "BOSS突襲入場券",
+  "q": 1.0,
+  "c": "藍鑽",
+  "p": 3000,
+  "l": "每週",
+  "h": 3,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 57,
+  "n": "楓幣",
+  "s": "一般商店",
+  "z": "楓幣",
+  "q": 300000.0,
+  "c": "紅鑽",
+  "p": 1500,
+  "l": "無限",
+  "h": 0,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 58,
+  "n": "武器召喚券",
+  "s": "一般商店",
+  "z": "武器召喚券",
+  "q": 100.0,
+  "c": "紅鑽",
+  "p": 1000,
+  "l": "每週",
+  "h": 1,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 59,
+  "n": "咒文的痕跡",
+  "s": "一般商店",
+  "z": "咒文的痕跡",
+  "q": 1000.0,
+  "c": "紅鑽",
+  "p": 1000,
+  "l": "每週",
+  "h": 1,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 60,
+  "n": "星力強化卷軸",
+  "s": "一般商店",
+  "z": "星力強化卷軸",
+  "q": 5.0,
+  "c": "紅鑽",
+  "p": 1500,
+  "l": "每週",
+  "h": 3,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 61,
+  "n": "奇幻方塊",
+  "s": "一般商店",
+  "z": "奇幻方塊",
+  "q": 1.0,
+  "c": "紅鑽",
+  "p": 1000,
+  "l": "每週",
+  "h": 5,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 62,
+  "n": "遺物箱",
+  "s": "一般商店",
+  "z": "遺物箱",
+  "q": 1.0,
+  "c": "紅鑽",
+  "p": 1500,
+  "l": "每週",
+  "h": 5,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 63,
+  "n": "記憶卷軸",
+  "s": "世界BOSS商店",
+  "z": "記憶卷軸",
+  "q": 1.0,
+  "c": "世界BOSS代幣",
+  "p": 500,
+  "l": "無限",
+  "h": 0,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 64,
+  "n": "時間縮短券（1分鐘）",
+  "s": "世界BOSS商店",
+  "z": "時間縮短券（1分鐘）",
+  "q": 60.0,
+  "c": "世界BOSS代幣",
+  "p": 300,
+  "l": "無限",
+  "h": 0,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 65,
+  "n": "名譽勳章",
+  "s": "世界BOSS商店",
+  "z": "名譽勳章",
+  "q": 100.0,
+  "c": "世界BOSS代幣",
+  "p": 120,
+  "l": "無限",
+  "h": 0,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 66,
+  "n": "經驗值加速器（50%）",
+  "s": "世界BOSS商店",
+  "z": "經驗值加速器（50%）",
+  "q": 1.0,
+  "c": "世界BOSS代幣",
+  "p": 300,
+  "l": "無限",
+  "h": 0,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 67,
+  "n": "奇幻方塊",
+  "s": "世界BOSS商店",
+  "z": "奇幻方塊",
+  "q": 1.0,
+  "c": "世界BOSS代幣",
+  "p": 500,
+  "l": "每週",
+  "h": 10,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 68,
+  "n": "附加方塊",
+  "s": "世界BOSS商店",
+  "z": "附加方塊",
+  "q": 1.0,
+  "c": "世界BOSS代幣",
+  "p": 700,
+  "l": "每週",
+  "h": 3,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 69,
+  "n": "記憶卷軸",
+  "s": "世界BOSS商店",
+  "z": "記憶卷軸",
+  "q": 1.0,
+  "c": "世界BOSS代幣",
+  "p": 300,
+  "l": "每週",
+  "h": 3,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 70,
+  "n": "咒文的痕跡",
+  "s": "競技場商店",
+  "z": "咒文的痕跡",
+  "q": 100.0,
+  "c": "競技場代幣",
+  "p": 150,
+  "l": "無限",
+  "h": 0,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 71,
+  "n": "楓幣",
+  "s": "競技場商店",
+  "z": "楓幣",
+  "q": 100000.0,
+  "c": "競技場代幣",
+  "p": 500,
+  "l": "無限",
+  "h": 0,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 72,
+  "n": "星力強化卷軸",
+  "s": "競技場商店",
+  "z": "星力強化卷軸",
+  "q": 1.0,
+  "c": "競技場代幣",
+  "p": 500,
+  "l": "無限",
+  "h": 0,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 73,
+  "n": "遺物強化石",
+  "s": "競技場商店",
+  "z": "遺物強化石",
+  "q": 1000.0,
+  "c": "競技場代幣",
+  "p": 100,
+  "l": "無限",
+  "h": 0,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 74,
+  "n": "星力強化卷軸",
+  "s": "競技場商店",
+  "z": "星力強化卷軸",
+  "q": 1.0,
+  "c": "競技場代幣",
+  "p": 150,
+  "l": "每週",
+  "h": 25,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 75,
+  "n": "遺物箱",
+  "s": "競技場商店",
+  "z": "遺物箱",
+  "q": 1.0,
+  "c": "競技場代幣",
+  "p": 500,
+  "l": "每週",
+  "h": 10,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 76,
+  "n": "旅程氣息",
+  "s": "競技場商店",
+  "z": "旅程氣息",
+  "q": 1.0,
+  "c": "競技場代幣",
+  "p": 300,
+  "l": "每週",
+  "h": 5,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 77,
+  "n": "聖誕快樂武器召喚券禮包",
+  "s": "聖誕快樂特殊禮包",
+  "z": "武器召喚券",
+  "q": 1050.0,
+  "c": "藍鑽",
+  "p": 9000,
+  "l": "每月",
+  "h": 5,
+  "e": true,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 78,
+  "n": "聖誕快樂星力卷軸禮包",
+  "s": "聖誕快樂特殊禮包",
+  "z": "星力強化卷軸",
+  "q": 14.0,
+  "c": "藍鑽",
+  "p": 3000,
+  "l": "每月",
+  "h": 5,
+  "e": true,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 79,
+  "n": "聖誕快樂附加方塊禮包",
+  "s": "聖誕快樂特殊禮包",
+  "z": "附加方塊",
+  "q": 20.0,
+  "c": "藍鑽",
+  "p": 15000,
+  "l": "每月",
+  "h": 5,
+  "e": true,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 80,
+  "n": "聖誕快樂裝備副屬性轉換石禮包",
+  "s": "聖誕快樂特殊禮包",
+  "z": "裝備副屬性轉換石",
+  "q": 700.0,
+  "c": "藍鑽",
+  "p": 3000,
+  "l": "每月",
+  "h": 5,
+  "e": true,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 81,
+  "n": "聖誕快樂頂級魔法賦予袋禮包",
+  "s": "聖誕快樂特殊禮包",
+  "z": "頂級魔法賦予袋",
+  "q": 10.0,
+  "c": "藍鑽",
+  "p": 6000,
+  "l": "每月",
+  "h": 5,
+  "e": true,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 82,
+  "n": "聖誕快樂同伴召喚券禮包",
+  "s": "聖誕快樂特殊禮包",
+  "z": "同伴召喚券",
+  "q": 420.0,
+  "c": "藍鑽",
+  "p": 9000,
+  "l": "每月",
+  "h": 5,
+  "e": true,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 83,
+  "n": "聖誕快樂奇幻方塊禮包",
+  "s": "聖誕快樂特殊禮包",
+  "z": "奇幻方塊",
+  "q": 21.0,
+  "c": "藍鑽",
+  "p": 9000,
+  "l": "每月",
+  "h": 5,
+  "e": true,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 84,
+  "n": "聖誕快樂遺物箱禮包",
+  "s": "聖誕快樂特殊禮包",
+  "z": "遺物箱",
+  "q": 20.0,
+  "c": "藍鑽",
+  "p": 15000,
+  "l": "每月",
+  "h": 5,
+  "e": true,
+  "extra": 50000,
+  "odds": []
+ },
+ {
+  "i": 85,
+  "n": "雪花硬幣",
+  "s": "聖誕商店",
+  "z": "雪花硬幣",
+  "q": 5000.0,
+  "c": "藍鑽",
+  "p": 3000,
+  "l": "角色",
+  "h": 20,
+  "e": true,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 86,
+  "n": "聖誕禮物箱",
+  "s": "聖誕商店",
+  "z": "聖誕禮物箱",
+  "q": 2.0,
+  "c": "藍鑽",
+  "p": 1500,
+  "l": "無限",
+  "h": 0,
+  "e": true,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 87,
+  "n": "聖誕接力禮物票券",
+  "s": "聖誕商店",
+  "z": "聖誕接力禮物票券",
+  "q": 2.0,
+  "c": "藍鑽",
+  "p": 1500,
+  "l": "無限",
+  "h": 0,
+  "e": true,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 88,
+  "n": "名譽勳章",
+  "s": "聖誕商店",
+  "z": "名譽勳章",
+  "q": 1000.0,
+  "c": "雪花硬幣",
+  "p": 900,
+  "l": "每週",
+  "h": 2,
+  "e": true,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 89,
+  "n": "菁英怪物召喚點數",
+  "s": "聖誕商店",
+  "z": "菁英怪物召喚點數",
+  "q": 2000.0,
+  "c": "雪花硬幣",
+  "p": 1200,
+  "l": "每週",
+  "h": 3,
+  "e": true,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 90,
+  "n": "裝備副屬性轉換石",
+  "s": "聖誕商店",
+  "z": "裝備副屬性轉換石",
+  "q": 1000.0,
+  "c": "雪花硬幣",
+  "p": 10000,
+  "l": "角色",
+  "h": 1,
+  "e": true,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 91,
+  "n": "奇幻方塊",
+  "s": "聖誕商店",
+  "z": "奇幻方塊",
+  "q": 10.0,
+  "c": "雪花硬幣",
+  "p": 6000,
+  "l": "角色",
+  "h": 1,
+  "e": true,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 92,
+  "n": "勇士信物",
+  "s": "聖誕商店",
+  "z": "勇士信物",
+  "q": 100.0,
+  "c": "雪花硬幣",
+  "p": 300,
+  "l": "無限",
+  "h": 0,
+  "e": true,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 93,
+  "n": "咒文的痕跡",
+  "s": "聖誕商店",
+  "z": "咒文的痕跡",
+  "q": 50.0,
+  "c": "雪花硬幣",
+  "p": 100,
+  "l": "無限",
+  "h": 0,
+  "e": true,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 94,
+  "n": "旅程氣息",
+  "s": "聖誕商店",
+  "z": "旅程氣息",
+  "q": 1.0,
+  "c": "雪花硬幣",
+  "p": 1000,
+  "l": "無限",
+  "h": 0,
+  "e": true,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 95,
+  "n": "奇幻方塊",
+  "s": "聖誕商店",
+  "z": "奇幻方塊",
+  "q": 1.0,
+  "c": "雪花硬幣",
+  "p": 1000,
+  "l": "無限",
+  "h": 0,
+  "e": true,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 96,
+  "n": "附加方塊",
+  "s": "聖誕商店",
+  "z": "附加方塊",
+  "q": 1.0,
+  "c": "雪花硬幣",
+  "p": 2000,
+  "l": "無限",
+  "h": 0,
+  "e": true,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 97,
+  "n": "星力強化卷軸",
+  "s": "聖誕商店",
+  "z": "星力強化卷軸",
+  "q": 1.0,
+  "c": "雪花硬幣",
+  "p": 500,
+  "l": "無限",
+  "h": 0,
+  "e": true,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 98,
+  "n": "聖誕禮物箱",
+  "s": "聖誕商店",
+  "z": "聖誕禮物箱",
+  "q": 1.0,
+  "c": "紅鑽",
+  "p": 800,
+  "l": "每週",
+  "h": 10,
+  "e": true,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 99,
+  "n": "聖誕禮物箱",
+  "s": "聖誕商店",
+  "z": "聖誕禮物箱",
+  "q": 12.0,
+  "c": "藍鑽",
+  "p": 6000,
+  "l": "每週",
+  "h": 2,
+  "e": true,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 100,
+  "n": "武器召喚券",
+  "s": "聖誕商店",
+  "z": "武器召喚券",
+  "q": 100.0,
+  "c": "雪花硬幣",
+  "p": 1000,
+  "l": "每週",
+  "h": 2,
+  "e": true,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 101,
+  "n": "遺物箱",
+  "s": "聖誕商店",
+  "z": "遺物箱",
+  "q": 1.0,
+  "c": "雪花硬幣",
+  "p": 900,
+  "l": "每週",
+  "h": 3,
+  "e": true,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 102,
+  "n": "附加方塊",
+  "s": "一般商店",
+  "z": "附加方塊",
+  "q": 1.0,
+  "c": "紅鑽",
+  "p": 1500,
+  "l": "每週",
+  "h": 3,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 103,
+  "n": "旅程氣息",
+  "s": "一般商店",
+  "z": "旅程氣息",
+  "q": 1.0,
+  "c": "紅鑽",
+  "p": 1000,
+  "l": "每週",
+  "h": 5,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ },
+ {
+  "i": 104,
+  "n": "同伴召喚券",
+  "s": "一般商店",
+  "z": "同伴召喚券",
+  "q": 30.0,
+  "c": "紅鑽",
+  "p": 750,
+  "l": "每週",
+  "h": 1,
+  "e": false,
+  "extra": 0,
+  "odds": []
+ }
+],$=id=>document.getElementById(id),blue='藍鑽',red='紅鑽',snow='雪花硬幣',stone='遺物強化石',tabs=['跨店比價',red,'世界BOSS代幣','競技場代幣',snow,'複合禮包','待核對']
+let tab=0
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0),min=a=>a.length?Math.min(...a.map(x=>x.u)):null,F=x=>Number.isFinite(x)?x.toLocaleString('zh-TW',{maximumSignificantDigits:6,maximumFractionDigits:8}):'—',fmt=x=>!Number.isFinite(x)?'—':Math.abs(x)>=1?x.toLocaleString('zh-TW',{maximumFractionDigits:2}):F(x),pct=x=>Number.isFinite(x)?fmt(x*100)+'%':'—',cash=x=>Number.isFinite(x)?fmt(x*(+$('rate').value>0?+$('rate').value:3300)/150000):'—',tag=x=>x.e?'活動 · ':'',limit=x=>x.l+(x.h?' '+x.h+' 次':''),source=x=>x.s+'／'+x.n
+for(const x of raw){x.u=x.p/x.q;x.m=x.q*x.h*({'每週':4,'每月':1}[x.l]||0);x.k=x.m?'限購':x.l}
+for(const x of raw.filter(x=>x.s==='一般商店'&&x.m)){
+ x.b=sum(raw.filter(y=>['每月禮包','禮包'].includes(y.s)&&x.z===y.z&&x.c===y.c),y=>y.m)
+ x.k=!x.b?'缺基準':x.m>=3*x.b?'大量':'限購'
+}
+const avg=a=>a.length?sum(a,x=>x.m*x.u)/sum(a,x=>x.m):null
+function independent(z){
+ let a=raw.filter(x=>!x.extra&&!x.e&&x.z===z&&x.c===blue)
+ for(let k of ['限購','大量','無限']){let g=a.filter(x=>x.k===k);if(g.length)return {v:k==='限購'?avg(g):min(g),k,g}}
+ return {v:null,g:[]}
+}
+const rows=[]
+for(let x of raw){
+ if(!x.extra){rows.push(x);continue}
+ let parts=[{z:x.z,q:x.q},{z:stone,q:x.extra}].map(y=>({...y,...independent(y.z)}))
+ let V=parts.every(y=>y.v>0)?sum(parts,y=>y.q*y.v):null
+ for(let y of parts)rows.push({...x,z:y.z,q:y.q,m:y.q*x.h,u:V?y.v*x.p/V:null,parts,V})
+}
+rows.forEach((x,j)=>x.j=j)
+function group(z,c=blue){return rows.filter(x=>x.z===z&&x.c===c&&x.u>0)}
+function limited(a){return a.filter(x=>(x.k==='限購'||x.k==='缺基準')&&(!x.e||$('event').checked))}
+function stats(a){return [avg(limited(a)),min(a),min(a.filter(x=>['大量','無限'].includes(x.k)))]}
+
+const ex=c=>raw.find(x=>x.z===c&&x.c===blue)
+function direct(z,fixed=false){
+ const a=group(z), g=fixed?a.filter(x=>!x.e):a
+ let l=limited(g)
+ if(l.length)return {v:avg(l),kind:'限購均價',g:l}
+ for(const [kind,b] of [['大量單價',g.filter(x=>x.k==='大量')],['無限單價',g.filter(x=>x.k==='無限')],['角色限購',g.filter(x=>x.k==='角色')],['活動單價',a.filter(x=>x.e&&!fixed)]]){
+ if(b.length){let x=b.reduce((p,q)=>p.u<q.u?p:q);return {v:x.u,kind:z===red||z===snow?'直購匯率':kind,g:[x]}}
+ }
+}
+function basket(c){
+ const g=rows.filter(x=>x.c===c&&x.l==='每週'&&!x.e&&x.h&&direct(x.z,true)).map(x=>({x,v:direct(x.z,true).v}))
+ const total=sum(g,y=>y.v*y.x.q*y.x.h),cost=sum(g,y=>y.x.p*y.x.h)
+ return {g,total,cost,v:cost?total/cost:null}
+}
+const baskets=new Map([tabs[2],tabs[3]].map(c=>[c,basket(c)]))
+const eq=x=>x.c===blue?x.u:ex(x.c)?x.u*ex(x.c).u:baskets.get(x.c)?.v?x.u*baskets.get(x.c).v:null
+function value(z){
+ let d=direct(z);if(d)return d
+ let g=rows.filter(x=>x.z===z&&eq(x)>0).sort((a,b)=>eq(a)-eq(b))
+ if(!g.length)return {v:null,kind:'缺資料',g:[]}
+ let x=g[0];return {v:eq(x),kind:ex(x.c)?x.c+'換算':'代幣推估',g:[x],via:x.c}
+}
+const R=x=>$('ref').selectedIndex?stats(group(x.z))[$('ref').selectedIndex]:value(x.z).v
+const score=x=>R(x)&&direct(x.z)?R(x)/x.u*(x.c===red?10000:1000):null
+function basketInfo(c){
+ let b=baskets.get(c);if(!b||!b.v)return ''
+ return '<h3>'+c+'怎麼估？</h3><p>假設每週把下列商品買滿，按花掉的代幣加權。只採有獨立常駐藍鑽價格的每週限購品，排除無限與活動。估值不代表可換回藍鑽。</p>'+table(['商品','週件數','每件藍鑽','總值','代幣'],b.g.map(({x,v})=>[x.z,F(x.h*x.q),F(v),F(x.h*x.q*v),F(x.h*x.p)]))+'<b>'+fmt(b.total)+' 藍鑽 ÷ '+F(b.cost)+' 代幣 ≈ '+F(b.v)+' 藍鑽／枚</b><p class=hint>用原始精度計算，不受活動與比較基準切換影響。</p>'
+}
+function explain(z){
+ let d=value(z),x=d.g[0]
+ if(!x)return '<p>缺少估價依據。</p>'
+ let a='<p><b>'+z+' · '+d.kind+'　'+fmt(d.v)+' 藍鑽／件</b></p>'
+ if(d.via){let w=ex(d.via)
+ a+=w?'<p>'+F(w.p)+' 藍鑽 ÷ '+F(w.q)+d.via+' = '+F(w.u)+' 藍鑽／枚</p>':basketInfo(d.via)
+ a+='<p>'+x.s+'　'+F(x.p)+' '+x.c+' ÷ '+F(x.q)+' 件 × '+F(w?w.u:baskets.get(d.via).v)+' ≈ '+F(d.v)+' 藍鑽／件</p><p>沒有獨立藍鑽售價，因此不拿這項推算結果回頭計算兌換排行。</p>'
+ }else if(d.kind!=='限購均價')a+='<p>'+source(x)+' · '+F(x.p)+' 藍鑽 ÷ '+F(x.q)+' = '+F(d.v)+' 藍鑽／件</p>'
+ return a
+}
+const options=(id,a)=>$(id).innerHTML=a.map(x=>'<option>'+x+'</option>').join(''),uniq=a=>[...new Set(a)]
+options('item',['全部道具',...uniq(rows.map(x=>x.z)).sort((a,b)=>a.localeCompare(b,'zh-TW'))])
+options('shop',['全部商店',...uniq(rows.map(x=>x.s))])
+options('currency',['全部幣別',...uniq(rows.map(x=>x.c))])
+options('sort',['藍鑽等值 ↑','藍鑽等值 ↓','原幣單價 ↑','原幣單價 ↓','相對價差 ↑','月供應量 ↓'])
+const table=(h,b)=>b.length?'<div class=box><table><thead><tr>'+h.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+b.map(a=>'<tr>'+a.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'<p class=panel>沒有符合的商品，請調整篩選條件。</p>'
+const btn=x=>'<button class=link onclick="show('+x.j+')">怎麼算</button>',title=x=>jump(x)+'<small>'+tag(x)+x.s+' · '+(x.k==='缺基準'?'大量待判':x.k)+(x.extra?' · 分攤':x.odds.length?' · 期望':'')+'</small>',diff=x=>R(x)&&eq(x)!=null?eq(x)-R(x):null,delta=x=>diff(x)==null?'—':'<span class="'+(diff(x)>0?'bad':'good')+'">'+(diff(x)>0?'+':'')+fmt(diff(x))+' / '+pct(diff(x)/R(x))+'</span>'
+function show(j){
+ let x=rows[j],a=group(x.z),g=limited(a),t='<h2>'+x.n+'</h2>'+source(x)+' · '+limit(x)+'<p>'+x.c+' '+F(x.p)+' ／ '+F(x.q)+' 單位'+'</p>'
+ if(x.parts)t+='<b>須整包購買 · 按獨立單品價值比例分攤</b>'+table(['內容','數量','參考單價','參考總值','分攤小計'],x.parts.map(y=>[jump(y),F(y.q),F(y.v),F(y.v*y.q),F(x.p*y.v*y.q/x.V)]))+'<p>售價 '+F(x.p)+' ÷ 參考總值 '+F(x.V)+' = '+pct(x.p/x.V)+'。每項參考單價乘此比例。參考價依常駐限購均價、有限大量最低價、無限最低價的順序選取，不含複合包與活動。</p>'+x.parts.map(y=>y.z+' · '+y.k+'來源<br>'+y.g.map(w=>source(w)+' '+F(w.p)+' ÷ '+F(w.q)).join('<br>')).join('<hr>')
+ else if(x.odds.length)t+=table(['張數','設定機率','期望貢獻'],x.odds.map(([v,p])=>[v,p+'%',F(v*p/100)]))+'期望 '+x.q+' 張／箱，非保證數量。'
+ else t+='<p>每單位 '+F(x.p)+' ÷ '+F(x.q)+' = '+F(x.u)+' '+x.c+'</p>'
+ if(x.b!==undefined)t+='<p>月供應 '+F(x.m)+' ／ 常規 '+F(x.b)+(x.b?' = '+F(x.m/x.b)+' 倍':'，大量待判，先按已知限額計算')+'</p>'
+ if(x.m)t+='<p>標準月供應量 = '+F(x.q)+' × '+x.h+' × '+(x.l==='每週'?4:1)+' = '+F(x.m)+'</p>'
+ if(x.c!==blue&&ex(x.c)){let w=ex(x.c),packs=Math.ceil(x.p/w.q);t+='<p>每 '+F(w.q)+x.c+' 需 '+F(w.p)+' 藍鑽。整包等值 '+F(x.p*w.u)+' 藍鑽。若從零補買需 '+packs+' 包，支出 '+F(packs*w.p)+' 藍鑽，餘 '+F(packs*w.q-x.p)+x.c+'。兌換限制：'+limit(w)+'，需自行確認剩餘額度。</p>'}
+ t+='<h3>'+x.z+' · 藍鑽基準 '+fmt(R(x))+'</h3>'+(a.length?table(['來源','單價','月件數','列入均價'],a.map(y=>[y.s+(y.extra?' · 分攤':''),F(y.u),F(y.m||null),g.includes(y)?'是':'否'])):'')+(g.length?'均價 = '+F(sum(g,y=>y.u*y.m))+' ÷ '+F(sum(g,y=>y.m))+' = '+F(avg(g)):'無直接限購均價，估值來源如下')
+ if(x.c!==blue&&score(x))t+='<p>每枚替代藍鑽 = '+F(R(x))+' ÷ '+F(x.u)+' = '+F(R(x)/x.u)+'</p>'
+ t+=explain(x.z)
+ if(baskets.has(x.c)&&!value(x.z).via)t+=basketInfo(x.c)+'<p>每件 '+F(x.u)+' 代幣 × '+F(baskets.get(x.c).v)+' ≈ '+F(eq(x))+' 藍鑽</p>'
+ $('detail').innerHTML=t;$('dlg').showModal();$('dlg').scrollTop=0
+}
+
+
+const names=uniq(rows.map(x=>x.z)),pretty=v=>v>=1?fmt(v):v.toLocaleString('zh-TW',{maximumSignificantDigits:3})
+const art={
+'武器召喚券':'票 212 ⚔','同伴召喚券':'票 92 ♟','菁英怪物召喚點數':'幣 28 ♛','咒文的痕跡':'卷 39 ✥','星力強化卷軸':'卷 235 ★','記憶卷軸':'卷 196 ☽','名譽勳章':'幣 43 ♛','武器強化石':'晶 183','遺物強化石':'晶 279','裝備副屬性轉換石':'晶 135','旅程氣息':'幣 20 ✧','奇幻方塊':'盒 266 ?','附加方塊':'盒 93 +','遺物箱':'箱 32','聖誕禮物箱':'箱 355','頂級魔法賦予袋':'袋 4','楓幣':'幣 41 M','勇士信物':'幣 259 ✦','勇士之力':'幣 230 ⚡','紅鑽':'鑽 351','藍鑽':'鑽 205','雪花硬幣':'幣 194 ❄','旅程箱鑰匙':'鑰 42','快速狩獵券':'票 36 ➤','探險票券':'票 357 ✪','BOSS突襲入場券':'票 302 B','聖誕接力禮物票券':'票 144 ✵','經驗值加速器（50%）':'盒 5 ↓','經驗值加速器（100%）':'盒 209 ↓','時間縮短券（1分鐘）':'票 177 ◷'}
+function icon(z){
+ let [type,h,mark]=(art[z]||'幣 30 ✦').split(' '),c=l=>'hsl('+h+',82%,'+l+'%)'
+ const shape={'幣':'M32 5A27 27 0 1 1 31.99 5Z','票':'M4 13H60V25Q49 32 60 39V51H4V39Q15 32 4 25Z','卷':'M9 7H53L49 47Q56 48 52 56H8L13 16Q5 16 9 7Z','晶':'M32 3L49 19 44 46 23 60 12 41 14 21Z','鑽':'M4 23L16 10H48L60 23 32 55Z','盒':'M9 14L18 6H47L56 15V48L47 57H17L9 48Z','箱':'M6 23Q6 12 16 12H48Q58 12 58 23V52H6Z','袋':'M21 6H43L38 18Q73 56 32 58Q-9 56 26 18Z','鑰':'M6 48L29 25A16 16 0 1 1 38 35L28 45 33 50 27 56 21 50 14 57Z M39 15A7 7 0 1 0 49 25A7 7 0 1 0 39 15'}
+ let lines={'箱':'M7 30H57M18 13V51M46 13V51M29 29H35V37H29Z','晶':'M32 4L25 22 23 58 38 36 48 19 25 22 14 21','鑽':'M5 23H59M16 10L21 23 32 54 43 23 48 10M21 23L32 11 43 23','袋':'M23 18H41M19 40L32 27 45 40 32 53Z','卷':'M12 15H47M12 48H47','票':'M16 15V49M48 15V49','幣':'M32 11A21 21 0 1 1 31.99 11Z','盒':'M14 18L20 12H45L51 18V45L45 51H20L14 45Z'}[type]||''
+ return '<span class=icon aria-hidden=true><svg viewBox="0 0 64 64"><ellipse cx="32" cy="57" rx="22" ry="4" fill="#23456423"/><g stroke-linejoin="round" transform="rotate('+(type==='票'?-14:0)+' 32 32)"><path fill-rule="evenodd" d="'+shape[type]+'" stroke="'+c(24)+'" stroke-width="3" fill="'+c(52)+'"/><path d="'+lines+'" fill="none" stroke="'+c(83)+'" stroke-width="3"/><path d="M19 18L24 15" stroke="white" stroke-linecap="round" stroke-width="3"/><text x="32" y="40" text-anchor="middle" font-size="24" font-weight="bold" fill="white" stroke="'+c(22)+'" stroke-width="2" paint-order="stroke">'+(mark||'')+'</text></g></svg></span>'
+}
+const stars=[[],['武器召喚券','同伴召喚券','附加方塊','星力強化卷軸','咒文的痕跡','奇幻方塊','旅程氣息','遺物箱'],['附加方塊','奇幻方塊','記憶卷軸'],['星力強化卷軸','旅程氣息','遺物箱']]
+function jump(x){return '<a class=jump href="#item-'+encodeURIComponent(x.z)+'">'+icon(x.z)+'<span>'+x.z+(stars[tab]?.includes(x.z)?' <span class=star title="無課優先">★</span>':'')+'</span></a>'}
+tabs.push('道具均價')
+const label=['跨店比價','紅鑽','世界 BOSS','競技場','雪花商店','複合禮包','待核對','道具均價']
+let active=[],col=1,dir=1,gridQ=''
+const mean=x=>value(x.z).v,gap=x=>mean(x)&&eq(x)!=null?eq(x)/mean(x)-1:null
+function grade(x){let g=gap(x);return g==null?'':Math.abs(g)<1e-9?'同參考價':(g<0?'低於參考 ':'高於參考 ')+pct(Math.abs(g))}
+function change(i){col=i;dir=1;render()}
+
+const prices=[[1500, 33], [3000, 65], [9000, 200], [15000, 330], [45000, 980], [75000, 1650], [150000, 3300], [300000, 6600]]
+const stores=['藍鑽','每月禮包','聖誕快樂特殊禮包','禮包','一般商店','世界BOSS商店','競技場商店','聖誕商店']
+tabs.push(...stores);label.push(...stores)
+label.splice(1,4,'紅鑽排行','BOSS 代幣排行','競技場排行','雪花排行')
+function storePage(i){
+ let s=stores[i-8],a=raw.filter(x=>x.s===s),target=({11:null,12:1,13:2,14:3,15:4})[i]
+ let top='<h2>'+s+'　<small>'+(i===8?prices.length:a.length)+' 項</small></h2>'
+ if(i===8)return top+'<p>儲值方案 · 每千藍鑽的台幣成本越低越划算。</p><div class=shopgrid>'+prices.map(([q,p])=>'<article class=product>'+icon(blue)+'<b>'+F(q)+' 藍鑽</b><strong>NT$ '+F(p)+'</strong><small>每千藍鑽 NT$ '+fmt(1000*p/q)+'</small></article>').join('')+'</div>'
+ return top+(target?'<button onclick="go('+target+')">看'+label[target]+' →</button>':'')+'<p class=hint>點道具看全部管道。價差依限購均價或標示估值。活動以資料日期為準，僅列已收錄商品。</p><div class=shopgrid>'+a.map(w=>{
+ let g=rows.filter(x=>x.i===w.i),x=g[0],v=eq(x),d=gap(x),text=x.parts?'整包價值比 '+pct(x.V/x.p):!direct(x.z)||w.z===snow||w.z===red?'依兌換比例估值':grade(x)
+ return '<article class=product><span class=badge>'+limit(x)+'</span>'+(w.n===w.z?'':'<b>'+w.n+'</b>')+g.map(y=>jump(y)+'<small>'+(y.odds.length?'期望 ':'')+'× '+F(y.q)+' · '+(y.parts?'分攤 ':'')+fmt(y.u)+' '+y.c+'／件</small>').join('')+'<strong>'+F(w.p)+' '+w.c+'</strong>'+(w.c!==blue?'<small>每包約 '+fmt(v*w.q)+' 藍鑽</small>':'')+'<small class="'+(d<0?'good':d>0?'bad':'')+'">'+text+'</small>'+btn(x)+'</article>'
+ }).join('')+'</div>'
+}
+function render(){
+ const navbtn=i=>'<button class="'+(i===tab?'on ':'')+(label[i].startsWith('聖誕')?'special':'')+'" aria-pressed="'+(i===tab)+'" onclick="go('+i+')">'+label[i]+'</button>'
+ $('nav').innerHTML='<b>比價工具</b>'+[7,0,1,2,3,4,5].map(navbtn).join('')
+ $('shops').innerHTML='<b>遊戲商店</b>'+stores.map((_,j)=>navbtn(j+8)).join('')
+ $('shopMenu').innerHTML='<option value="">選擇商店</option>'+stores.map((n,j)=>'<option value="'+(j+8)+'" '+(tab===j+8?'selected':'')+'>'+n+'</option>').join('')
+ $('filters').style.display=tab?'none':'flex'
+ $('ref').parentElement.hidden=tab>=5&&tab!==6
+ $('back').innerHTML=history.state?.from!=null?'<button onclick="history.back()">← 回到'+label[history.state.from]+'</button>':''
+ let t='',z=$('item').value
+ if(tab>=8)t=storePage(tab);else if(tab===7){
+ t='<h2>道具均價與估值</h2><p>每件值多少藍鑽？點道具看哪裡買最便宜。均價'+($('event').checked?'包含':'排除')+'活動，不含大量與無限供應。缺均價時，卡片會標出替代來源。</p><input id=gq placeholder="搜尋道具" aria-label="搜尋道具"><div class=grid>'+[...names].sort((a,b)=>!!mean({z:b})-!!mean({z:a})).map(n=>{let v=mean({z:n});return '<a class=tile data-name="'+n+'" href="#item-'+encodeURIComponent(n)+'">'+icon(n)+n+'<small style="color:#006556;background:#dcf6ef;padding:2px 8px;border-radius:8px">'+value(n).kind+'</small>'+(v?'<strong>'+pretty(v)+' 藍鑽</strong><small>NT$ '+pretty(v*(+$('rate').value>0?+$('rate').value:3300)/150000)+' ／件</small>':'<small>暫無限購均價</small><small>查看購買管道 →</small>')+'</a>'}).join('')+'</div><p id=empty hidden>找不到符合的道具</p>'
+ }else if(!tab){
+ let list=rows.filter(x=>(!$('item').selectedIndex||x.z===z)&&(!$('shop').selectedIndex||x.s===$('shop').value)&&(!$('currency').selectedIndex||x.c===$('currency').value)&&(x.n+x.z).includes($('query').value.trim().replaceAll('卷','券').replace('券軸','卷軸')))
+ if($('item').selectedIndex){
+ let a=group(z),v=stats(a),d=value(z);v[0]=d.v
+ t='<h2>'+z+'　<small>每單位藍鑽 · 點選切換基準</small></h2><div class=cards>'+[1,0,2].map(i=>'<button class="'+($('ref').selectedIndex===i?'on':'')+'" onclick="document.getElementById(\'ref\').selectedIndex='+i+';render()">'+ (i===0?d.kind:$('ref').options[i].text)+'<b>'+fmt(v[i])+'</b>NT$ '+cash(v[i])+'</button>').join('')+'</div><p class=hint>限購月供應 '+F(sum(limited(a),x=>x.m))+'　·　真正無限單價 '+fmt(min(a.filter(x=>x.k==='無限')))+'　·　平均'+($('event').checked?'含':'不含')+'活動</p>'
+ if(d.kind!=='限購均價'&&d.g.length)t+='<div class=bar><b>'+d.kind+' · '+fmt(d.v)+' 藍鑽／件</b>'+btn(d.g[0])+'</div>'
+ let rr=group(z,red)
+ if(rr.length)t+='<p>紅鑽單價　最低 '+fmt(min(rr))+'　限購均價 '+fmt(avg(limited(rr)))+'　大量 '+fmt(stats(rr)[2])+'</p>'
+ }
+
+ const vals=[x=>x.z+x.s,eq,x=>x.p,x=>x.q,x=>x.u,eq,diff,x=>diff(x)==null?null:diff(x)/R(x),x=>x.h||null,x=>x.h*x.p||null,x=>x.m||null]
+ let best=list.filter(x=>eq(x)!=null).sort((a,b)=>eq(a)-eq(b))[0]
+ if(best&&$('item').selectedIndex)t='<div class=hero>'+(baskets.has(best.c)?'代幣推估 · 非實際藍鑽售價':'最便宜的管道 · 目前篩選範圍')+'<br><b>'+best.s+' · '+best.n+'　'+fmt(eq(best))+' 藍鑽</b><br>'+best.c+' '+F(best.p)+' 買 '+F(best.q)+' 件 · '+limit(best)+(best.h?'，共 '+F(best.q*best.h)+' 件':'')+(best.extra?' · 分攤價，須整包購買':'')+(best.odds.length?' · 隨機期望值':'')+'<br><small>依單位成本比較，代幣按每週限購推估。兌換可能需整包補買。</small></div>'+t
+ list.sort((a,b)=>{let f=vals[col],u=f(a),v=f(b);return u==null?v==null?0:1:v==null?-1:dir*(typeof u==='string'?u.localeCompare(v,'zh-TW'):u-v)})
+ active=list;const heads=['道具／來源','藍鑽等值／件','每包售價','數量','原幣單價','NT$／件','價差','價差 %','限購次數','當期買滿','月件數']
+ t+='<small>'+list.length+' 筆 · 點欄名排序。綠底低於限購均價，紅底高於限購均價。無均價時改用卡片標示的估值。價差欄依「'+$('ref').value+'」計算。原幣金額排序只比較數字。</small>'
+ t+=table([...heads.map((n,i)=>'<button onclick="orderBy('+i+')">'+n+(col===i?dir>0?' ↑':' ↓':' ↕')+'</button>'),'明細'],list.map(x=>[title(x),'<strong>'+fmt(eq(x))+'</strong><small>'+grade(x)+'</small>',x.c+' '+F(x.p),F(x.q),fmt(x.u),cash(eq(x)),fmt(diff(x)),pct(diff(x)==null?null:diff(x)/R(x)),limit(x),F(x.h*x.p||null),F(x.m||null),btn(x)]))
+ }else if(tab<5){
+ let c=tabs[tab],a=rows.filter(x=>x.c===c).sort((x,y)=>(score(y)||0)-(score(x)||0)),u=tab===1?'萬':'千'
+ t='<h2>'+label[tab]+' · 優先換什麼？</h2><p>同樣數量的貨幣，排越前面越划算。'+(tab<4?'<span class=star>★</span> 無課優先，建議每週留意。':'每 5,000 雪花可用 3,000 藍鑽購買。')+'</p><p class=hint>依「'+$('ref').value+'」估算。點商品看全部購買管道。僅靠本店代幣反推或缺乏獨立基準時不排名。</p>'
+ if(baskets.has(c))t+='<details><summary>每枚代幣約值 '+fmt(baskets.get(c).v)+' 藍鑽 · 查看推算明細</summary>'+basketInfo(c)+'</details>';if(score(a[0])){let x=a[0];t+='<div class=hero>最划算 · '+x.s+'<br><b>'+x.z+' × '+F(x.q)+'</b><br>花 '+F(x.p)+' '+(tab===2||tab===3?'代幣':c)+'，約值 '+fmt(R(x)*x.q)+' 藍鑽　·　'+limit(x)+'</div>'}
+ t+=table(['商品','排名','買一包要花','每包數量','這包約值','花 '+(tab===1?'10,000 紅鑽':tab===4?'1,000 雪花':'1,000 代幣')+' 約值',...(ex(c)?['換幣成本／包','換幣成本／件','價值比']:[]),'限購','明細'],a.map(x=>[title(x),score(x)?1+a.filter(y=>score(y)>score(x)).length:'—',F(x.p)+' '+(tab===2||tab===3?'代幣':c),x.q,R(x)?fmt(x.q*R(x))+' 藍鑽'+(direct(x.z)?'':'（推估）'):'—',score(x)?fmt(score(x))+' 藍鑽':'—',...(ex(c)?[fmt(x.p*ex(c).u)+' 藍鑽',fmt(eq(x))+' 藍鑽',pct(R(x)?R(x)/eq(x):null)]:[]),limit(x),btn(x)]))
+ }else if(tab===5){
+ t='<h2>複合禮包 · 價值比例分攤</h2>'+rows.filter(x=>x.extra&&x.z!==stone).map(x=>'<div class=panel><h2>'+x.n+'　'+btn(x)+'</h2>售價 '+F(x.p)+' 藍鑽　參考價值 '+F(x.V)+'　理論節省 '+F(x.V-x.p)+'　<strong>CP '+pct(x.V/x.p)+'</strong>'+table(['內容','數量','來源類型','參考單價','分攤單價','分攤小計'],x.parts.map(y=>[jump(y),F(y.q),y.k,F(y.v),F(y.v*x.p/x.V),fmt(y.v*x.p*y.q/x.V)]))+'</div>').join('')
+ }else{
+ let issues=[]
+ for(let x of rows){
+ let reason=[]
+ if(!value(x.z).v)reason.push('沒有直接或間接估價依據')
+ if(!eq(x))reason.push('支付貨幣缺乏換算依據')
+ if(x.extra&&!x.V)reason.push('複合包估值不完整')
+ if(reason.length)issues.push([title(x),x.c,reason.join('<br>'),btn(x)])
+ }
+ let alt=names.map(z=>({z,...value(z)})).filter(d=>d.v&&d.kind!=='限購均價')
+ t='<h2>待核對 '+issues.length+' 筆 · 已估價 '+names.filter(z=>value(z).v).length+' 種道具</h2>'+(issues.length?table(['道具','幣別','原因','依據'],issues):'<p>目前每種道具都有估價來源。未判定大量供應不影響已知單價。</p>')+'<h2>採用其他價格來源</h2>'+table(['道具','來源','藍鑽／件','明細'],alt.map(d=>[jump(d),d.kind,fmt(d.v),btn(d.g[0])]))
+ }
+ $('out').innerHTML=t
+ if(!tab){
+ document.querySelectorAll('#out tbody tr').forEach((tr,i)=>{let g=gap(active[i]);if(Math.abs(g)>1e-9)tr.className=g<0?'low':'high'})
+ document.querySelectorAll('#out th')[col]?.setAttribute('aria-sort',dir>0?'ascending':'descending')
+ }
+ if(tab===7){$('gq').value=gridQ;filterGrid()}
+}
+function pick(n){col=1;dir=1;$('item').value=n;$('query').value='';$('shop').selectedIndex=$('currency').selectedIndex=0;render()}
+
+function filterGrid(){let shown=0;document.querySelectorAll('.tile').forEach(a=>{a.hidden=!a.dataset.name.includes(gridQ.replaceAll('召喚卷','召喚券'));a.style.display=a.hidden?'none':'';if(!a.hidden)shown++});$('empty').hidden=!!shown}
+function orderBy(i){dir=i===col?-dir:1;col=i;let left=document.querySelector('#out .box').scrollLeft;render();document.querySelector('#out .box').scrollLeft=left;document.querySelectorAll('#out th button')[i].focus({preventScroll:true})}
+const fields=['query','item','shop','currency']
+history.scrollRestoration='manual'
+function save(){history.replaceState({...history.state,tab,col,dir,gridQ,fields:fields.map(i=>$(i).value),y:scrollY,left:document.querySelector('#out .box')?.scrollLeft,focus:[...document.links].indexOf(document.activeElement)},'')}
+function go(i,n){save();history.pushState({from:n?tab:null},'',n?'#item-'+encodeURIComponent(n):'#tab-'+i);tab=i;if(n)pick(n);else render();if(n)$('back').scrollIntoView();else scrollTo(0,0);save()}
+document.addEventListener('click',e=>{let a=e.target.closest('a[href^="#item-"]');if(!a||e.ctrlKey||e.metaKey)return;e.preventDefault();if($('dlg').open)$('dlg').close();a.focus({preventScroll:true});go(0,decodeURIComponent(a.hash.slice(6)))})
+onpopstate=()=>{let h=history.state;if(!h)return;tab=h.tab;dir=h.dir;col=h.col;gridQ=h.gridQ;fields.forEach((i,k)=>$(i).value=h.fields[k]);render();let b=document.querySelector('#out .box');if(b)b.scrollLeft=h.left||0;document.links[h.focus]?.focus({preventScroll:true});scrollTo(0,h.y)}
+$('reset').onclick=()=>{gridQ='';$('query').value='';$('item').selectedIndex=$('shop').selectedIndex=$('currency').selectedIndex=0;col=dir=1;$('event').checked=false;$('rate').value=3300;$('ref').selectedIndex=0;go(7)}
+$('close').onclick=()=>$('dlg').close()
+document.oninput=e=>{if(e.target.id==='gq'){gridQ=e.target.value.trim();filterGrid();return}if(e.target.id==='query')$('item').selectedIndex=0;if(e.target.id==='item')$('query').value='';render()}
+let start='';try{start=decodeURIComponent(location.hash.slice(6).replace(/%(?![0-9a-f]{2})/ig,'%25'))}catch{};tab=location.hash.startsWith('#item-')&&names.includes(start)?0:location.hash.startsWith('#tab-')&&tabs[+location.hash.slice(5)]?+location.hash.slice(5):7
+pick(tab?'全部道具':names.includes(start)?start:'同伴召喚券');save()
+</script></html>
