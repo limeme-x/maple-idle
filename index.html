@@ -16,8 +16,13 @@ aside{background:#dceff1;border-bottom:1px solid #b4d7db}aside section{padding-b
 #mobile{display:none}.icon{box-shadow:none;background:transparent;vertical-align:middle}.icon svg{width:100%;height:100%;display:block}.shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}.product{display:flex;flex-direction:column;align-items:stretch;gap:9px;text-align:center;background:linear-gradient(#e1f1ff,white 52%);border:1px solid #cddfee;border-radius:16px;box-shadow:0 3px 0 #dce6ef;padding:12px;overflow-wrap:anywhere}.product .icon{width:56px;height:56px}.product .jump{flex-direction:column;gap:4px;max-width:none}.product .jump:hover{color:#047869}.product strong{margin-top:auto}.product .link{font-size:13px}.product small{line-height:1.45}.product .badge{background:#ffffffba;width:fit-content;align-self:center;border-radius:20px;padding:3px 12px;color:#345672;font-size:13px}.product .extra{font-size:13px}header section{padding-block:16px}header h1{margin:5px 0}header p{font-size:13px;color:#d6e4f8}
 @media(max-width:900px){#mobile{display:flex;align-items:center;justify-content:center;font-size:16px}#shops{display:none}aside section{padding:8px}#shopMenu{width:70%}#nav b{display:none}.shopgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product{padding:8px;font-size:14px}.product .jump{font-size:14px}header h1{font-size:20px}}
 .icon{background-image:url('./items-v5.png');background-size:600% 500%;background-repeat:no-repeat;box-shadow:0 0 0 2px #fff,0 1px 4px #18385844}.tile .icon{margin:8px}
+.xp{max-width:850px;margin:auto}.xpLead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;font-weight:bold}.xpLead b{font-size:24px;color:#076c60}
+.xpChoice,.xpLine{display:grid;gap:6px}.xpChoice{grid-template-columns:repeat(3,1fr);margin:16px 0}.xpChoice button{padding:9px 1px;background:#f3f6fa}.xpChoice b{display:block;font-size:20px}.xpChoice [aria-pressed=true]{background:#153953;color:white;border-color:#153953;box-shadow:inset 0 -4px #31c2a7}
+.xpBoard{background:#132941;color:#fff;border-radius:12px;padding:5px 16px;margin:8px 0}.xpIntro{padding:12px 16px;font-weight:bold}.xpIntro b,.xpLine b:nth-child(2){color:#ffdc61}
+.xpLine{grid-template-columns:1.45fr 1fr 1fr;text-align:right;align-items:center}.xpLine span{text-align:left}.xpHead{padding:10px 0;font-size:14px}.xpRow{padding:10px 0;border-top:1px solid #3b526a}.xpSub{font-size:13px;color:#c7daeb;text-align:right}.xpTrack{background:#384e64;margin:6px 0;border-radius:5px}.xpTrack i{display:block;height:5px;border-radius:5px;background:#ffdc61}.xp summary{padding:5px 0}.xp small{color:#49647d}
+@media(max-width:560px){.xp .panel,.xp details,.xpBoard{padding:10px}.xpLine,.xpChoice button{font-size:13px}.xpChoice b{font-size:16px}.xpLead b{font-size:21px}.xpLine{grid-template-columns:1.55fr 1fr 1fr;gap:3px}.xpSub{font-size:12px}.xpHead{padding-top:0}}
 </style>
-<header><section><small>MAPLE IDLE　 /　非官方玩家工具</small><h1>楓之谷放置版 · 商城比價</h1><p>2026.12.24 資料快照　·　8 個專區　·　105 筆商品與 8 組儲值　·　非即時庫存</p><nav aria-label="比價工具" id=nav></nav></section></header><aside><section><nav aria-label="遊戲商店" id=shops></nav><label id=mobile>遊戲商店　<select id=shopMenu onchange="if(this.value)go(+this.value)"></select></label></section></aside>
+<header><section><small>MAPLE IDLE　 /　非官方玩家工具</small><h1>楓之谷放置版 · 商城比價</h1><p>2026.12.24 資料快照　·　8 個專區　·　105 筆商品與 8 組儲值　·　非即時庫存</p><nav aria-label="玩家工具" id=nav></nav></section></header><aside><section><nav aria-label="遊戲商店" id=shops></nav><label id=mobile>遊戲商店　<select id=shopMenu onchange="if(this.value)go(+this.value)"></select></label></section></aside>
 <main><div class=bar><label><input type=checkbox id=event> 平均價含活動</label><label>藍鑽基準 <select id=ref><option>限購均價（缺時採估值）</option><option>藍鑽直購最低</option><option>大量參考價</option></select></label><label>15 萬藍鑽 NT$ <input type=number id=rate value=3300 min=1></label><button id=reset>重設</button></div>
 <div class=bar id=filters><input id=query placeholder="搜尋道具或商品"><select id=item aria-label="道具"></select><button id=more onclick="document.getElementById('filters').classList.toggle('expanded')">篩選</button><select id=shop aria-label="商店"></select><select id=currency aria-label="支付方式"></select><select id=sort aria-label="排序"></select></div>
 <div id=back></div><div id=out></div><details><summary>怎麼算？　基準、分類與限制</summary>
@@ -1665,16 +1670,94 @@ function storePage(i){
  return '<article class=product><span class=badge>'+limit(x)+'</span>'+(w.n===w.z?'':'<b>'+w.n+'</b>')+g.map(y=>jump(y)+'<small>'+(y.odds.length?'期望 ':'')+'× '+F(y.q)+' · '+(y.parts?'分攤 ':'')+fmt(y.u)+' '+y.c+'／件</small>').join('')+'<strong>'+F(w.p)+' '+w.c+'</strong>'+(w.c!==blue?'<small>每包約 '+fmt(v*w.q)+' 藍鑽</small>':'')+'<small class="'+(d<0?'good':d>0?'bad':'')+'">'+text+'</small>'+btn(x)+'</article>'
  }).join('')+'</div>'
 }
+const expTab=tabs.length
+tabs.push('經驗值專區')
+label.push('經驗值專區')
+const expDaily=[['加速器 50%',.5],['加速器 100%',1],['每日廣告 100%',1]]
+const expBase=9.78, expBonus=10.17, expStart=expBase+expBonus
+const expGain=expDaily.reduce((sum,[,rate])=>sum+rate*expBase,0)
+const expPct=x=>'+'+(100*x).toFixed(2)+'%'
+let expEvent=0
+function expSteps(){
+ const steps=[['未開啟加成',0],...(expEvent?[['活動 '+(expEvent*100).toLocaleString('en-US')+'%',expEvent]]:[]),...expDaily]
+ let bonus=expBonus
+ const maxBonus=expBonus+expAdded(expEvent)
+ return '<div class="xpBoard">'+expHead('依序開啟')+steps.map(([name,rate],i)=>{
+  const extra=rate*expBase, change=extra/(expBase+bonus)
+  bonus+=extra
+  return `<div class="xpRow"><div class="xpLine"><span>${i?'＋ ':''}${name}</span><b>${bonus.toFixed(2)}</b><b>${expBase.toFixed(2)}</b></div>
+  <div class="xpTrack" aria-hidden="true"><i style="width:${100*bonus/maxBonus}%"></i></div>
+  <div class="xpSub">${i?'紅利增加 '+extra.toFixed(2):'原始紅利'} · 合計 ${(expBase+bonus).toFixed(2)}${i?'（較上步 '+expPct(change)+'）':''}</div></div>`
+ }).join('')+'</div>'
+}
+function expHead(title){
+ return '<div class="xpLine xpHead"><span>'+title+'</span><b>經驗值紅利</b><b>獲得經驗值</b></div>'
+}
+const expAdded=rate=>expGain+rate*expBase
+const expLabel=rate=>rate?'活動 '+(rate*100).toLocaleString('en-US')+'%':'無活動'
+function expSummary(){
+ const gain=expAdded(expEvent)
+ return `<div class="xpLead"><span>${expLabel(expEvent)} · 每日三種全開</span><b>黃字多 ${gain.toFixed(2)} 億</b></div>
+ <p>總經驗值 ${expStart.toFixed(2)} → ${(expStart+gain).toFixed(2)} 億（原始的 ${(1+gain/expStart).toFixed(2)} 倍）</p>`
+}
+function expBreakdown(){
+ const before=expStart+expEvent*expBase
+ return `<p>在「${expLabel(expEvent)}」下，開啟每日三種前後，總經驗值從 ${before.toFixed(2)} 億變成 ${(before+expGain).toFixed(2)} 億（${expPct(expGain/before)}）。</p>
+ <p>每日三種合計 250%，固定讓黃字多 ${expGain.toFixed(2)} 億。活動越強，開啟前的總量越高，同樣的增加量占比就越小。</p>`
+}
+function selectExp(rate){
+ expEvent=rate
+ $('xpSummary').innerHTML=expSummary()
+ $('xpExtra').innerHTML=expBreakdown()
+ document.querySelectorAll('.xpChoice button').forEach(b=>b.setAttribute('aria-pressed',Number(b.value)===rate))
+ $('xpSteps').innerHTML=expSteps()
+}
+function expPage(){
+ return `<div class="xp"><h2>活動搭配每日三種，多拿多少？</h2>
+ <div class="xpBoard xpIntro"><b>黃字｜經驗值紅利　10.17 億</b><br>白字｜獲得經驗值　9.78 億</div>
+ <p>活動和加速器只會增加黃字，白字保持不變。例如單開 100% 加速器，黃字就多 9.78 億，從 10.17 億增加到 19.95 億。</p>
+ <div class="panel">
+  <div id="xpSummary" aria-live="polite">${expSummary()}</div>
+ <p>每日三種含 50%、100% 和廣告 100%。</p>
+ <b>總經驗值比原始狀態多多少？</b><br>
+ <small>基準皆為 19.95 億（無活動、每日三種未開）。</small>
+ <div class="xpChoice" role="group" aria-label="選擇活動，查看總經驗值相較原始狀態的增幅">${[0,1,10].map(r=>`<button value="${r}" aria-pressed="${r===expEvent}" onclick="selectExp(${r})">${expLabel(r)}<b>${expPct(expAdded(r)/expStart)}</b></button>`).join('')}</div>
+<small>逐步估算 · 單位為億 · 黃色橫條只表示紅利</small><div id="xpSteps" aria-live="polite">${expSteps()}</div>
+ <small>調換順序會改變每一步的提升率，全開總量相同。</small></div>
+ <details><summary>同一活動下，每日三種多拿多少？</summary><div id="xpExtra">${expBreakdown()}</div></details>
+ <details><summary>為什麼開 100% 沒有翻倍？看公式與算例</summary>
+ <p>每項加成都用白字算出增加量，再加到黃字。原有的紅利不會跟著翻倍。</p>
+ <b>加成後黃字 ＝ 原始黃字 ＋ 白字 × 各項額外加成的總和</b>
+ <p>例如活動 1,000% 時，黃字為 10.17 ＋ 9.78 × 10 ＝ 107.97 億。再開 100% 加速器，黃字增加 9.78 億，變成 117.75 億。兩次的白字都是 9.78 億。</p>
+ <p>要看練等效率，再把黃字和白字相加。合計從 117.75 億升至 127.53 億，提升約 8.31%。這裡假設白字固定、加成全程重疊，持續時間不同時請分段計算。</p></details>
+ <details><summary>看兩組遊戲實測 · 估算和實際差多少？</summary>
+ <p>依實測順序先開 100% 加速器。每列列出遊戲顯示的黃字與白字，下方另列黃字估算值。</p>
+ ${expExample('實測 · 活動 100%','單位暫按萬計。未測 50%。',5751,3865,[['原始',0,3865],['＋ 活動 100%',1,9616],['＋ 加速器 100%',1,15300],['＋ 每日廣告 100%',1,21100]])}
+ ${expExample('實測 · 活動 1,000%','單位為億。',expBase,expBonus,[['原始',0,10.17],['＋ 活動 1,000%',10,108.04],['＋ 加速器 100%',1,117.84],['＋ 加速器 50%',.5,122.72],['＋ 每日廣告 100%',1,132.51]])}
+ <p>兩組實測中，黃字與白字的合計與估算值相差不到 0.32%。公式由這些實測推估，其他增益效果仍待驗證。</p></details></div>`
+}
+function expExample(title,note,base,bonus,steps){
+ const fmt=n=>n.toLocaleString('zh-TW',{minimumFractionDigits:base<10?2:0,maximumFractionDigits:2})
+ return '<h3>'+title+'</h3><p>'+note+'</p><div class="xpBoard">'+expHead('實測順序')+steps.map(([name,rate,actual])=>{
+  bonus+=rate*base
+  return `<div class="xpRow"><div class="xpLine"><span>${name}</span><b>${fmt(actual)}</b><b>${fmt(base)}</b></div><div class="xpSub">黃字估算 ${fmt(bonus)} · 實測合計 ${fmt(actual+base)}</div></div>`
+ }).join('')+'</div>'
+}
 function render(){
  const navbtn=i=>'<button class="'+(i===tab?'on ':'')+(label[i].startsWith('聖誕')?'special':'')+'" aria-pressed="'+(i===tab)+'" onclick="go('+i+')">'+label[i]+'</button>'
- $('nav').innerHTML='<b>比價工具</b>'+[7,0,1,2,3,4,5].map(navbtn).join('')
+ $('nav').innerHTML='<b>玩家工具</b>'+[7,0,1,2,3,4,5,expTab].map(navbtn).join('')
  $('shops').innerHTML='<b>遊戲商店</b>'+stores.map((_,j)=>navbtn(j+8)).join('')
  $('shopMenu').innerHTML='<option value="">選擇商店</option>'+stores.map((n,j)=>'<option value="'+(j+8)+'" '+(tab===j+8?'selected':'')+'>'+n+'</option>').join('')
  $('filters').style.display=tab?'none':'flex'
  $('ref').parentElement.hidden=tab>=5&&tab!==6
  $('back').innerHTML=history.state?.from!=null?'<button onclick="history.back()">← 回到'+label[history.state.from]+'</button>':''
  let t='',z=$('item').value
- if(tab>=8)t=storePage(tab);else if(tab===7){
+ const isExp=tab===expTab
+ document.querySelector('main>.bar').style.display=isExp?'none':''
+ document.querySelector('main>details').hidden=isExp
+ document.querySelector('h1').textContent=document.title='楓之谷放置版 · '+(isExp?'經驗值專區':'商城比價')
+ document.querySelector('header p').hidden=isExp
+ if(isExp)t=expPage();else if(tab>=8)t=storePage(tab);else if(tab===7){
  t='<h2>道具均價與估值</h2><p>每件值多少藍鑽？點道具看哪裡買最便宜。均價'+($('event').checked?'包含':'排除')+'活動，不含大量與無限供應。缺均價時，卡片會標出替代來源。</p><input id=gq placeholder="搜尋道具" aria-label="搜尋道具"><div class=grid>'+[...names].sort((a,b)=>!!mean({z:b})-!!mean({z:a})).map(n=>{let v=mean({z:n});return '<a class=tile data-name="'+n+'" href="#item-'+encodeURIComponent(n)+'">'+icon(n)+n+'<small style="color:#006556;background:#dcf6ef;padding:2px 8px;border-radius:8px">'+value(n).kind+'</small>'+(v?'<strong>'+pretty(v)+' 藍鑽</strong><small>NT$ '+pretty(v*(+$('rate').value>0?+$('rate').value:3300)/150000)+' ／件</small>':'<small>暫無限購均價</small><small>查看購買管道 →</small>')+'</a>'}).join('')+'</div><p id=empty hidden>找不到符合的道具</p>'
  }else if(!tab){
  let list=rows.filter(x=>(!$('item').selectedIndex||x.z===z)&&(!$('shop').selectedIndex||x.s===$('shop').value)&&(!$('currency').selectedIndex||x.c===$('currency').value)&&(x.n+x.z).includes($('query').value.trim().replaceAll('卷','券').replace('券軸','卷軸')))
