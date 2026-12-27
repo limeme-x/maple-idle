@@ -21,6 +21,17 @@ aside{background:#dceff1;border-bottom:1px solid #b4d7db}aside section{padding-b
 .xpBoard{background:#132941;color:#fff;border-radius:12px;padding:5px 16px;margin:8px 0}.xpIntro{padding:12px 16px;font-weight:bold}.xpIntro b,.xpLine b:nth-child(2){color:#ffdc61}
 .xpLine{grid-template-columns:1.45fr 1fr 1fr;text-align:right;align-items:center}.xpLine span{text-align:left}.xpHead{padding:10px 0;font-size:14px}.xpRow{padding:10px 0;border-top:1px solid #3b526a}.xpSub{font-size:13px;color:#c7daeb;text-align:right}.xpTrack{background:#384e64;margin:6px 0;border-radius:5px}.xpTrack i{display:block;height:5px;border-radius:5px;background:#ffdc61}.xp summary{padding:5px 0}.xp small{color:#49647d}
 @media(max-width:560px){.xp .panel,.xp details,.xpBoard{padding:10px}.xpLine,.xpChoice button{font-size:13px}.xpChoice b{font-size:16px}.xpLead b{font-size:21px}.xpLine{grid-template-columns:1.55fr 1fr 1fr;gap:3px}.xpSub{font-size:12px}.xpHead{padding-top:0}}
+.raid{max-width:900px;margin:auto}
+.raid details{padding:0;border-left:5px solid var(--accent)}
+.raid summary{padding:14px 18px;font-size:19px;color:var(--accent)}
+.raid summary span{display:block;color:#172c44;font-size:16px;margin-top:4px}
+.raid section{padding:0 18px 16px}
+.raid p{margin:0 0 12px}
+.raid dl{display:grid;grid-template-columns:8em 1fr;gap:10px;background:#f3f6fa;padding:14px;border-radius:10px}
+.raid dt{font-weight:bold}.raid dd{margin:0}.raid a{color:#12547f;display:inline-block;padding:5px 12px 5px 0}
+.raid a.raid-map{display:block;padding:0;font-weight:bold}
+.raid-map img{display:block;width:100%;height:auto;margin-top:6px;border-radius:10px}
+@media(max-width:560px){.raid dl{display:block}.raid dd+dt{margin-top:12px}}
 </style>
 <header><section><small>MAPLE IDLE　 /　非官方玩家工具</small><h1>楓之谷放置版 · 商城比價</h1><p>2026.12.24 資料快照　·　8 個專區　·　105 筆商品與 8 組儲值　·　非即時庫存</p><nav aria-label="玩家工具" id=nav></nav></section></header><aside><section><nav aria-label="遊戲商店" id=shops></nav><label id=mobile>遊戲商店　<select id=shopMenu onchange="if(this.value)go(+this.value)"></select></label></section></aside>
 <main><div class=bar><label><input type=checkbox id=event> 平均價含活動</label><label>藍鑽基準 <select id=ref><option>限購均價（缺時採估值）</option><option>藍鑽直購最低</option><option>大量參考價</option></select></label><label>15 萬藍鑽 NT$ <input type=number id=rate value=3300 min=1></label><button id=reset>重設</button></div>
@@ -1673,6 +1684,48 @@ function storePage(i){
 const expTab=tabs.length
 tabs.push('經驗值專區')
 label.push('經驗值專區')
+const raidTab=tabs.length
+tabs.push('BOSS 突襲專區')
+label.push('BOSS 突襲專區')
+function raidPage(){
+ const video='https://www.youtube.com/watch?v=9u3lQWuFiuk&t='
+ const raids=[
+ ['殘暴炎魔','#a43e1b','綠方塊要進，紅色突起要躲；手掌拍下前跳開','走到祭壇中央，點右下角的對話框開戰。站在炎魔稍偏左或偏右的位置，避開隊友特效，讓自己看得清腳下的印記。平時站定攻擊，看準安全點再移動。',
+ [
+  ['手掌印記','先走到沒有印記的空位。整排都有印記或空位太遠時，用二段跳躲拍擊。'],
+  ['二段跳時機','影片示範在印記出現約 2～3 秒後向上跳。等第一跳到最高點、剛要下落時再跳一次。按太快會提早落地。'],
+  ['鍵盤操作','按住 ↑，按一次空白鍵起跳，到最高點再按一次空白鍵。'],
+  ['快落地還沒拍','職業若能在空中瞬移，可接一次瞬移延長滯空時間。先熟悉位移距離，避免落在另一個印記上。'],
+  ['紅色突起／綠方塊','離開紅色突起的範圍。綠方塊落下時，立刻跳進框內躲重擊，留意框內仍可能有落石。'],
+  ['地板起火','跳上左側或右側階梯，移到沒有紅色雷射預警線的平台。'],
+  ['小怪與黃圈','組隊時靠近能快速清怪的隊友。腳下冒出黃圈就移開，以免被暈眩。'],
+  ['清怪後全場攻擊','影片筆記記載，這招會讓角色只剩 1 HP 並清除狀態。先避開黃圈和地面攻擊，盡快喝藥補血，再確認增益是否需要重開。']
+ ],
+ [[video+'540s','影片 09:00 · 綠方塊'],['https://forum.gamer.com.tw/C.php?bsn=82899&snA=223','巴哈姆特 · 困難炎魔實測']]],
+ ['闇黑龍王','#215b95','看底層落雷，左右閃開；只換樓層也會被打','跳到第二層的紫色水晶旁，點對話框開戰。影片作者推薦先站左側，較容易同時打到三顆頭和身體。依技能射程調整位置，能打到就先站穩。',
+ [
+  ['底層出現落雷','落雷會從底層一路打到頂層。即使腳下沒有預警，也要看正下方，往左或往右移出整道雷擊範圍。'],
+  ['綠色毒霧','離開綠色區域，避免持續扣血。跳下平台前先看落點有沒有毒。'],
+  ['站在右側時','右側還要留意冰柱、由下往上升的紅線和橫向紅線。若來不及兼顧，可趁安全時換到左側。'],
+  ['中間龍頭被打倒','確認向下吐火的龍頭已消失，再往下移到中央攻擊。這裡受到的攻擊較少，仍要躲落雷和毒霧。'],
+  ['魅惑','角色會失控亂跳。等魅惑結束，恢復操作後先看落點，再回到攻擊位置。'],
+  ['暗黑','視野縮小到角色周圍。先留意近處的預警，避免盲目跳到看不清的平台。']
+ ],
+ [[video+'720s','影片 12:00 · 左右站位'],[video+'790s','影片 13:10 · 毒霧與雷電']],
+ 'horntail_one_page_guide.png'],
+ ['粉豆','#9a3569','先約好目標，全隊集火同一座石像','石像階段最怕隊友各打各的。進場前先用左右位置約好第一個目標。',
+ [['開打前','隊長可以喊「先左邊，打倒再換」。左右都可以，重點是全隊一致。'],['石像倒下','先看其他石像的血條，再一起換到下一座。分散攻擊可能因血量重置而白費。'],['轉打本體','確認粉豆已能受到傷害，再把預留的爆發技能交給本體。']],
+ [['https://www.inven.co.kr/board/mapleidle/6554/679?name=nicname&p=3','韓版公告轉載 · 一般與公會突襲差異']]],
+ ['阿卡伊農','#644496','全場大招跟著藍區走，石化時連按跳躍','這場要一邊躲控制技能，一邊阻止祭司替王回血。以下依韓服玩家心得整理。',
+ [['藍色安全區','立刻進入藍區，跟著它移動直到全場攻擊結束。等王暈眩再開爆發。'],['角色石化','連按跳躍解除石化，恢復行動後先確認安全區位置。'],['紫球靠近','提前移開，避免被傳送而離開原本站位。'],['祭司現身','躲完危險招式後，全隊優先打倒祭司，阻止牠替王回血。']],
+ [['https://gall.dcinside.com/mgallery/board/view/?id=maplerpg&no=452142&page=10','韓服玩家實戰心得']]]
+ ]
+ return '<div class="raid"><h2>四王攻略速查</h2><p>點選王名展開打法。不同難度與伺服器的招式可能有差異。</p>'+raids.map(([name,color,tip,intro,steps,links,map],i)=>
+ '<details style="--accent:'+color+'" '+(i?'':'open')+'><summary>'+name+'<span>'+tip+'</span></summary><section><p>'+intro+'</p>'+
+ (map?'<a class="raid-map" target="_blank" rel="noopener noreferrer" href="'+map+'">點圖另開原圖，手機可雙指放大 ↗<img src="'+map+'" width="1376" height="768" loading="lazy" alt="'+name+'站位與招式示意圖"></a>':'')+'<dl>'+
+ steps.map(([signal,action])=>'<dt>'+signal+'</dt><dd>'+action+'</dd>').join('')+'</dl>'+
+ links.map(([url,title])=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+title+' ↗</a>').join('')+'</section></details>').join('')+'</div>'
+}
 const expDaily=[['加速器 50%',.5],['加速器 100%',1],['每日廣告 100%',1]]
 const expBase=9.78, expBonus=10.17, expStart=expBase+expBonus
 const expGain=expDaily.reduce((sum,[,rate])=>sum+rate*expBase,0)
@@ -1745,19 +1798,19 @@ function expExample(title,note,base,bonus,steps){
 }
 function render(){
  const navbtn=i=>'<button class="'+(i===tab?'on ':'')+(label[i].startsWith('聖誕')?'special':'')+'" aria-pressed="'+(i===tab)+'" onclick="go('+i+')">'+label[i]+'</button>'
- $('nav').innerHTML='<b>玩家工具</b>'+[7,0,1,2,3,4,5,expTab].map(navbtn).join('')
+ $('nav').innerHTML='<b>玩家工具</b>'+[7,0,1,2,3,4,5,expTab,raidTab].map(navbtn).join('')
  $('shops').innerHTML='<b>遊戲商店</b>'+stores.map((_,j)=>navbtn(j+8)).join('')
  $('shopMenu').innerHTML='<option value="">選擇商店</option>'+stores.map((n,j)=>'<option value="'+(j+8)+'" '+(tab===j+8?'selected':'')+'>'+n+'</option>').join('')
  $('filters').style.display=tab?'none':'flex'
  $('ref').parentElement.hidden=tab>=5&&tab!==6
  $('back').innerHTML=history.state?.from!=null?'<button onclick="history.back()">← 回到'+label[history.state.from]+'</button>':''
  let t='',z=$('item').value
- const isExp=tab===expTab
- document.querySelector('main>.bar').style.display=isExp?'none':''
- document.querySelector('main>details').hidden=isExp
- document.querySelector('h1').textContent=document.title='楓之谷放置版 · '+(isExp?'經驗值專區':'商城比價')
- document.querySelector('header p').hidden=isExp
- if(isExp)t=expPage();else if(tab>=8)t=storePage(tab);else if(tab===7){
+ const guide=tab===expTab||tab===raidTab
+ document.querySelector('main>.bar').style.display=guide?'none':''
+ document.querySelector('main>details').hidden=guide
+ document.querySelector('h1').textContent=document.title='楓之谷放置版 · '+(guide?label[tab]:'商城比價')
+ document.querySelector('header p').hidden=guide
+ if(tab===raidTab)t=raidPage();else if(tab===expTab)t=expPage();else if(tab>=8)t=storePage(tab);else if(tab===7){
  t='<h2>道具均價與估值</h2><p>每件值多少藍鑽？點道具看哪裡買最便宜。均價'+($('event').checked?'包含':'排除')+'活動，不含大量與無限供應。缺均價時，卡片會標出替代來源。</p><input id=gq placeholder="搜尋道具" aria-label="搜尋道具"><div class=grid>'+[...names].sort((a,b)=>!!mean({z:b})-!!mean({z:a})).map(n=>{let v=mean({z:n});return '<a class=tile data-name="'+n+'" href="#item-'+encodeURIComponent(n)+'">'+icon(n)+n+'<small style="color:#006556;background:#dcf6ef;padding:2px 8px;border-radius:8px">'+value(n).kind+'</small>'+(v?'<strong>'+pretty(v)+' 藍鑽</strong><small>NT$ '+pretty(v*(+$('rate').value>0?+$('rate').value:3300)/150000)+' ／件</small>':'<small>暫無限購均價</small><small>查看購買管道 →</small>')+'</a>'}).join('')+'</div><p id=empty hidden>找不到符合的道具</p>'
  }else if(!tab){
  let list=rows.filter(x=>(!$('item').selectedIndex||x.z===z)&&(!$('shop').selectedIndex||x.s===$('shop').value)&&(!$('currency').selectedIndex||x.c===$('currency').value)&&(x.n+x.z).includes($('query').value.trim().replaceAll('卷','券').replace('券軸','卷軸')))
