@@ -32,6 +32,29 @@ aside{background:#dceff1;border-bottom:1px solid #b4d7db}aside section{padding-b
 .raid a.raid-map{display:block;padding:0;font-weight:bold}
 .raid-map img{display:block;width:100%;height:auto;margin-top:6px;border-radius:10px}
 @media(max-width:560px){.raid dl{display:block}.raid dd+dt{margin-top:12px}}
+body:has(#ms) h1{text-wrap:balance}
+#ms{max-width:960px;margin:auto}
+#ms input:not([type=checkbox]),#ms output{display:block;width:100%;font-size:16px;text-align:right;padding:8px;color:#172c44}
+#ms output{font-weight:bold;color:#007365;background:#e1f7f2;border-radius:9px;overflow-wrap:anywhere}
+#ms input[aria-invalid=true]{border-color:#b32235}
+.ms-profile,.ms-pair,.ms-fields{display:grid;gap:12px;align-items:center;grid-template-columns:repeat(4,minmax(0,1fr))}
+.ms-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ms-fields{margin-top:12px;grid-template-columns:1.4fr repeat(2,minmax(0,1fr));text-align:right}
+.ms-fields>:first-child,.ms-fields span{text-align:left}
+.ms-pair .panel:has(:checked){border-color:#098375}
+#ms .bar,.ms-summary{justify-content:space-between}
+.ms-summary{display:flex;gap:6px;flex-wrap:wrap;padding:16px;border-radius:12px;background:#e6edf4;font-size:19px;overflow-wrap:anywhere}
+.ms-summary.good{background:#d8f6eb}
+#ms .loss{color:#af2336;background:#ffebef}
+#ms tbody tr:last-child{font-weight:bold}
+@media(max-width:720px){
+.ms-profile{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ms-pair{display:block}
+#ms .panel{padding:12px}
+#ms td,#ms th{padding:9px 4px;font-size:13px}
+#ms td:first-child{max-width:5em}
+.ms-fields{gap:7px;font-size:14px}
+}
 </style>
 <header><section><small>MAPLE IDLE　 /　非官方玩家工具</small><h1>楓之谷放置版 · 商城比價</h1><p>2026.12.24 資料快照　·　8 個專區　·　105 筆商品與 8 組儲值　·　非即時庫存</p><nav aria-label="玩家工具" id=nav></nav></section></header><aside><section><nav aria-label="遊戲商店" id=shops></nav><label id=mobile>遊戲商店　<select id=shopMenu onchange="if(this.value)go(+this.value)"></select></label></section></aside>
 <main><div class=bar><label><input type=checkbox id=event> 平均價含活動</label><label>藍鑽基準 <select id=ref><option>限購均價（缺時採估值）</option><option>藍鑽直購最低</option><option>大量參考價</option></select></label><label>15 萬藍鑽 NT$ <input type=number id=rate value=3300 min=1></label><button id=reset>重設</button></div>
@@ -1687,6 +1710,131 @@ label.push('經驗值專區')
 const raidTab=tabs.length
 tabs.push('BOSS 突襲專區')
 label.push('BOSS 突襲專區')
+const statTab=tabs.length
+tabs.push('主屬性潛能分析與模擬器')
+label.push(tabs[statTab])
+
+// 將所有十進位輸入放到同一尺度，只在合計時整除。
+function simulateStats(raw){
+ const keys=['level','base','pct',...['a','b'].flatMap(k=>['oldPct','oldLevel','newPct','newLevel'].map(f=>k+'-'+f))]
+ const values=keys.map(k=>String(raw[k]??'').trim())
+ const bad=keys.findIndex((k,i)=>!(/level$/i.test(k)?/^\d+$/:/^(?:\d+\.?\d*|\.\d+)$/).test(values[i]))
+ if(bad>=0)return {field:keys[bad],error:'請填入非負數，等級及每級主屬性須為整數。'}
+ const digits=Math.max(...values.map(v=>v.split('.')[1]?.length||0))
+ const unit=10n**BigInt(digits)
+ const numbers=values.map(v=>{
+  const [whole,part='']=v.split('.')
+  return BigInt(whole+part.padEnd(digits,'0'))
+ })
+ const [level,base,pct]=numbers
+ if(!level)return {field:'level',error:'角色等級須至少為 1。'}
+ const total=(b,p)=>b*(100n*unit+p)/(100n*unit*unit)
+ const before=total(base,pct)
+ let restBase=base,restPct=pct,nextBase=base,nextPct=pct
+ for(const [i,key] of [[3,'a'],[7,'b']]){
+  const [op,ol,np,nl]=numbers.slice(i,i+4)
+  restBase-=level/unit*ol
+  restPct-=op
+  if(raw[key+'-enabled']){
+   nextBase+=level/unit*(nl-ol)
+   nextPct+=np-op
+  }
+ }
+ if(restBase<0n||restPct<0n)return {before,error:'既有潛能合計超過面板的'+(restBase<0n?'基礎主屬性':'主屬性加成')+'，請檢查兩區既有值與角色資料。'}
+ const after=total(nextBase,nextPct),delta=after-before
+ const magnitude=delta<0n?-delta:delta
+ const rate=before?(magnitude*10000n+before/2n)/before:null
+ return {digits,base,pct,nextBase,nextPct,before,after,delta,rate}
+}
+
+function statNumber(n,digits=0,signed=false){
+ const sign=n<0n?'-':signed&&n>0n?'+':''
+ const s=String(n<0n?-n:n).padStart(digits+1,'0')
+ const cut=s.length-digits,frac=s.slice(cut).replace(/0+$/,'')
+ return sign+BigInt(s.slice(0,cut)).toLocaleString('en-US')+(frac?'.'+frac:'')
+}
+
+function statPage(){
+ const input=(id,title,value=0)=>`<input id="ms-${id}" aria-label="${title}" inputmode="${/level$/i.test(id)?'numeric':'decimal'}" maxlength="48" value="${value}">`
+ const group=(key,name)=>`<div class="panel">
+ <h2>${name}</h2><label><input type="checkbox" id="ms-${key}-enabled" aria-label="${name}模擬新潛能"> 模擬新潛能</label>
+ <div class="ms-fields"><small>眼飾屬性</small><small>既有</small><small>洗新的</small>
+ ${[['Pct','主屬性 %'],['Level','每 1 等級的主屬性']].map(([id,title])=>
+ '<span>'+title+'</span>'+input(key+'-old'+id,name+'既有'+title)+input(key+'-new'+id,name+'洗新的'+title)).join('')}</div></div>`
+ return `<div id="ms">
+ <p>比較眼飾洗潛能前後的主屬性。劍士看力量 STR、法師看智力 INT、弓箭手看敏捷 DEX、盜賊看幸運 LUK。</p>
+ <details><summary>主屬性怎麼算？了解倍率與改版</summary>
+ <p><b>官方機制</b>　先加總固定值，再乘以（1 ＋ 主屬性加成 ÷ 100）。同類百分比相加，三條 15% 合計為 45%。模擬器最後捨去合計的小數。</p>
+ <p><b>改版與玩家實測</b>　2026 年 9 月每級主屬性上調後，玩家回報每級 +35、+50 等詞條，並測得每級加成也受百分比放大。這些是玩家案例，挑選時請以目前遊戲數值為準。</p>
+ 例如 100 級新增每級 +35，基礎增加 3,500。若已有 200% 加成，合計就增加 10,500。</details>
+ <div class="panel"><h2>目前角色能力值</h2>
+ <p class="hint">請用遊戲屬性資訊的「＋」和「%」取代範例值。面板已包含既有潛能，無須自行扣除，也不計額外技能效果。</p>
+ <div class="ms-profile">${[['level','角色等級',100],['base','基礎主屬性（＋）',39985],['pct','主屬性加成（%）',274.8]].map(([id,title,v])=>'<label>'+title+input(id,title,v)+'</label>').join('')}
+ <label>合計主屬性<output id="ms-total"></output></label></div></div>
+ <h2>眼飾潛能</h2><p>同類詞條加總填入。例如 15% ＋ 12% ＋ 12% 填 39，每級 +35 兩條填 70。</p>
+ <p class="hint">修改「洗新的」會自動啟用該區，兩欄一起取代既有值。想洗掉整組時，勾選並保留兩欄為 0。取消勾選可保留原潛能。</p>
+ <div class="ms-pair">${group('a','一般潛能')}${group('b','附加潛能')}</div>
+ <div class="bar"><h2>模擬結果</h2><button id="ms-reset">重設模擬</button></div>
+ <div id="ms-result" aria-live="polite"></div>
+ <p class="hint">加成差以百分點表示。提升比例只反映主屬性變化，不能直接換算為戰鬥力、DPS 或最終傷害。</p>
+ <div class="panel"><h2>主屬性潛能怎麼選？</h2>
+ 基礎越高，每 1% 帶來的點數越多。已有的百分比越高，繼續堆百分比的相對提升越小。等級越高、加成越高，每級主屬性越有利。可輪流勾選兩區，比較各自的提升。</div>
+ <h2>參考資料</h2><p>官方　<a href="https://maplestoryidle.nexon.com/tw/guide">戰鬥系統指南</a> · <a href="https://maplestoryidle.nexon.com/tw/qna">開發團隊回覆</a></p>
+ <p>玩家　<a href="https://www.reddit.com/r/MapleIdle/comments/1w9ph5j/">實測紀錄</a> · <a href="https://www.reddit.com/r/MapleIdle/comments/1w7qv8m/">改版後潛能討論</a></p></div>`
+}
+
+function mountStats(){
+ const root=$('ms'),result=$('ms-result')
+ const inputs=[...root.querySelectorAll('input')]
+ function ungroup(value){
+  return /^\d{1,3}(,\d{3})+(\.\d*)?$/.test(value)?value.replaceAll(',',''):value
+ }
+ function groupInput(el){
+  if(el.matches('input:not([type=checkbox])')&&/^\d+(\.\d*)?$/.test(el.value))
+   el.value=el.value.replace(/^\d+/,whole=>BigInt(whole).toLocaleString('en-US'))
+ }
+ inputs.forEach(groupInput)
+ root.addEventListener('focusin',({target})=>{
+  if(target.matches('input'))target.value=ungroup(target.value)
+ })
+ root.addEventListener('focusout',({target})=>groupInput(target))
+ function update(){
+  const raw={}
+  for(const el of inputs){
+   el.removeAttribute('aria-invalid')
+   raw[el.id.slice(3)]=el.type==='checkbox'?el.checked:ungroup(el.value.trim())
+  }
+  const {before,after,base,pct,nextBase,nextPct,delta,rate,digits,error,field}=simulateStats(raw)
+  $('ms-total').textContent=before==null?'—':statNumber(before)
+  if(error){
+   if(field)$('ms-'+field).setAttribute('aria-invalid','true')
+   result.innerHTML='<p class="panel loss">'+error+'</p>'
+   return
+  }
+  const tone=n=>n>0n?'good':n<0n?'loss':''
+  const ratio=rate===null?'原合計為 0，無法計算比例':(delta>0n?'+':delta<0n?'-':'')+statNumber(rate/100n)+'.'+String(rate%100n).padStart(2,'0')+'%'
+  const verdict=delta>0n?'提升 · 優於現有潛能':delta<0n?'下降 · 低於現有潛能':'無變化 · 與現有潛能相同'
+  const row=(title,a,b,d,s='')=>`<tr><td>${title}</td><td>${statNumber(a,d)+s}</td><td>${statNumber(b,d)+s}</td><td class="${tone(b-a)}">${statNumber(b-a,d,true)+(s?' 點':'')}</td></tr>`
+  result.innerHTML=`<div class="ms-summary ${tone(delta)}"><b>${verdict}</b><b>${statNumber(delta,0,true)}（${ratio}）</b></div>
+  <div class="box"><table><thead><tr><th>能力值</th><th>目前</th><th>模擬後</th><th>變化</th></tr></thead><tbody>
+  ${row('基礎主屬性',base,nextBase,digits)}${row('主屬性加成',pct,nextPct,digits,'%')}${row('合計主屬性',before,after,0)}
+  </tbody></table></div>`
+ }
+ root.oninput=e=>{
+  e.stopPropagation()
+  if(e.target.id.includes('-new'))$(e.target.id.split('-new')[0]+'-enabled').checked=true
+  update()
+ }
+ $('ms-reset').onclick=()=>{
+  for(const el of inputs){
+   if(el.type==='checkbox')el.checked=false
+   if(el.id.includes('-new'))el.value='0'
+  }
+  update()
+ }
+ update()
+}
+
 function raidPage(){
  const video='https://www.youtube.com/watch?v=9u3lQWuFiuk&t='
  const raids=[
@@ -1798,19 +1946,19 @@ function expExample(title,note,base,bonus,steps){
 }
 function render(){
  const navbtn=i=>'<button class="'+(i===tab?'on ':'')+(label[i].startsWith('聖誕')?'special':'')+'" aria-pressed="'+(i===tab)+'" onclick="go('+i+')">'+label[i]+'</button>'
- $('nav').innerHTML='<b>玩家工具</b>'+[7,0,1,2,3,4,5,expTab,raidTab].map(navbtn).join('')
+ $('nav').innerHTML='<b>玩家工具</b>'+[7,0,1,2,3,4,5,expTab,raidTab,statTab].map(navbtn).join('')
  $('shops').innerHTML='<b>遊戲商店</b>'+stores.map((_,j)=>navbtn(j+8)).join('')
  $('shopMenu').innerHTML='<option value="">選擇商店</option>'+stores.map((n,j)=>'<option value="'+(j+8)+'" '+(tab===j+8?'selected':'')+'>'+n+'</option>').join('')
  $('filters').style.display=tab?'none':'flex'
  $('ref').parentElement.hidden=tab>=5&&tab!==6
  $('back').innerHTML=history.state?.from!=null?'<button onclick="history.back()">← 回到'+label[history.state.from]+'</button>':''
  let t='',z=$('item').value
- const guide=tab===expTab||tab===raidTab
+ const guide=tab===expTab||tab===raidTab||tab===statTab
  document.querySelector('main>.bar').style.display=guide?'none':''
  document.querySelector('main>details').hidden=guide
  document.querySelector('h1').textContent=document.title='楓之谷放置版 · '+(guide?label[tab]:'商城比價')
  document.querySelector('header p').hidden=guide
- if(tab===raidTab)t=raidPage();else if(tab===expTab)t=expPage();else if(tab>=8)t=storePage(tab);else if(tab===7){
+ if(tab===statTab)t=statPage();else if(tab===raidTab)t=raidPage();else if(tab===expTab)t=expPage();else if(tab>=8)t=storePage(tab);else if(tab===7){
  t='<h2>道具均價與估值</h2><p>每件值多少藍鑽？點道具看哪裡買最便宜。均價'+($('event').checked?'包含':'排除')+'活動，不含大量與無限供應。缺均價時，卡片會標出替代來源。</p><input id=gq placeholder="搜尋道具" aria-label="搜尋道具"><div class=grid>'+[...names].sort((a,b)=>!!mean({z:b})-!!mean({z:a})).map(n=>{let v=mean({z:n});return '<a class=tile data-name="'+n+'" href="#item-'+encodeURIComponent(n)+'">'+icon(n)+n+'<small style="color:#006556;background:#dcf6ef;padding:2px 8px;border-radius:8px">'+value(n).kind+'</small>'+(v?'<strong>'+pretty(v)+' 藍鑽</strong><small>NT$ '+pretty(v*(+$('rate').value>0?+$('rate').value:3300)/150000)+' ／件</small>':'<small>暫無限購均價</small><small>查看購買管道 →</small>')+'</a>'}).join('')+'</div><p id=empty hidden>找不到符合的道具</p>'
  }else if(!tab){
  let list=rows.filter(x=>(!$('item').selectedIndex||x.z===z)&&(!$('shop').selectedIndex||x.s===$('shop').value)&&(!$('currency').selectedIndex||x.c===$('currency').value)&&(x.n+x.z).includes($('query').value.trim().replaceAll('卷','券').replace('券軸','卷軸')))
@@ -1849,6 +1997,7 @@ function render(){
  t='<h2>待核對 '+issues.length+' 筆 · 已估價 '+names.filter(z=>value(z).v).length+' 種道具</h2>'+(issues.length?table(['道具','幣別','原因','依據'],issues):'<p>目前每種道具都有估價來源。未判定大量供應不影響已知單價。</p>')+'<h2>採用其他價格來源</h2>'+table(['道具','來源','藍鑽／件','明細'],alt.map(d=>[jump(d),d.kind,fmt(d.v),btn(d.g[0])]))
  }
  $('out').innerHTML=t
+ if(tab===statTab)mountStats()
  if(!tab){
  document.querySelectorAll('#out tbody tr').forEach((tr,i)=>{let g=gap(active[i]);if(Math.abs(g)>1e-9)tr.className=g<0?'low':'high'})
  document.querySelectorAll('#out th')[col]?.setAttribute('aria-sort',dir>0?'ascending':'descending')
