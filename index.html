@@ -32,6 +32,7 @@ aside{background:#dceff1;border-bottom:1px solid #b4d7db}aside section{padding-b
 .raid a.raid-map{display:block;padding:0;font-weight:bold}
 .raid-map img{display:block;width:100%;height:auto;margin-top:6px;border-radius:10px}
 @media(max-width:560px){.raid dl{display:block}.raid dd+dt{margin-top:12px}}
+body:has(#ad) h1{word-break:keep-all}
 body:has(#ms) h1{text-wrap:balance}
 #ms{max-width:960px;margin:auto}
 #ms input:not([type=checkbox]),#ms output{display:block;width:100%;font-size:16px;text-align:right;padding:8px;color:#172c44}
@@ -55,6 +56,59 @@ body:has(#ms) h1{text-wrap:balance}
 #ms td:first-child{max-width:5em}
 .ms-fields{gap:7px;font-size:14px}
 }
+#ad{max-width:1100px;margin:auto;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#ad [hidden]{display:none!important}
+#ad h2,#ad h3{margin-top:0}
+.ad-layout,.ad-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ad-layout{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}
+.ad-layout .panel:first-child{margin-top:0}
+.ad-two{margin:12px 0}
+.ad-options{display:flex;gap:10px;flex-wrap:wrap}
+.ad-options label{padding:6px 8px;border-radius:9px;background:#eef3fa;cursor:pointer}
+.ad-options label:has(:checked){background:#d8f6eb;color:#006d60}
+#ad input:not([type=checkbox]),#ad select,#ad output{display:block;width:100%;text-align:right;font-size:16px;padding:8px}
+#ad .bar input:not([type=checkbox]){width:76px;display:inline-block}
+#ad input:disabled{opacity:.55}
+#ad input[aria-invalid]{border-color:#b32235}
+#ad .ms-fields{grid-template-columns:1.1fr repeat(2,minmax(0,1fr))}
+#ad-summary{align-items:center}
+#ad-summary strong{display:block;font-size:32px}
+#ad .ad-bad{color:#902034;background:#ffe8e5}
+#ad output,#ad b{color:#006d60}
+#ad .ad-bad b{color:inherit}
+#ad table{white-space:normal;table-layout:fixed}
+#ad th,#ad td{min-width:0;position:static;cursor:auto;padding:10px 5px}
+#ad .ad-detail td span{white-space:nowrap}
+#ad .ad-info{background:#eef6fa;padding:12px;border-radius:10px;margin:12px 0}
+#ad-profession,#ad-settings{border-top:1px solid #dae3ec;margin-top:12px;padding-top:12px}
+#ad-facts details{background:#f7fafc}
+#ad-facts summary{line-height:1.6}
+@media(min-width:961px) and (min-height:740px){
+.ad-outcome{position:sticky;top:10px}
+}
+@media(max-width:960px){
+.ad-layout{display:block}
+}
+@media(max-width:620px){
+#ad .panel,#ad details{padding:12px}
+#ad #ad-facts details{padding:9px}
+#ad-facts table{table-layout:auto}
+#ad #ad-facts td,#ad #ad-facts th{font-size:13px;padding:6px 2px}
+#ad .ms-fields span{font-size:13px}
+#ad .ms-fields input[inputmode]{padding:8px 3px}
+#ad .ad-detail thead{display:none}
+#ad .ad-detail tr{display:grid;grid-template-columns:1fr}
+#ad .ad-detail tbody td{display:flex;justify-content:space-between;gap:4px;font-size:14px}
+#ad .ad-detail tbody td::before{color:#53657c;flex:none;margin-right:auto}
+#ad .ad-detail tbody td:nth-child(2)::before{content:'目前'}
+#ad .ad-detail tbody td:nth-child(3)::before{content:'洗新後'}
+#ad .ad-detail tbody td:nth-child(4)::before{content:'差異'}
+#ad .ad-detail tbody th{max-width:none;padding-top:12px;color:#007365;border:0}
+#ad td,#ad th{padding:6px 3px;font-size:14px}
+#ad .bar{gap:6px}
+.ad-options{display:grid}
+}
+
 </style>
 <header><section><small>MAPLE IDLE　 /　非官方玩家工具</small><h1>楓之谷放置版 · 商城比價</h1><p>2026.12.24 資料快照　·　8 個專區　·　105 筆商品與 8 組儲值　·　非即時庫存</p><nav aria-label="玩家工具" id=nav></nav></section></header><aside><section><nav aria-label="遊戲商店" id=shops></nav><label id=mobile>遊戲商店　<select id=shopMenu onchange="if(this.value)go(+this.value)"></select></label></section></aside>
 <main><div class=bar><label><input type=checkbox id=event> 平均價含活動</label><label>藍鑽基準 <select id=ref><option>限購均價（缺時採估值）</option><option>藍鑽直購最低</option><option>大量參考價</option></select></label><label>15 萬藍鑽 NT$ <input type=number id=rate value=3300 min=1></label><button id=reset>重設</button></div>
@@ -1713,6 +1767,320 @@ label.push('BOSS 突襲專區')
 const statTab=tabs.length
 tabs.push('主屬性潛能分析與模擬器')
 label.push(tabs[statTab])
+const adTab=tabs.length
+tabs.push('攻擊力 vs 傷害')
+label.push(tabs[adTab])
+const adSources=[
+ {id:'guild_damage',name:'公會技能－傷害 Lv.5',value:10,defaultEnabled:true,editable:true},
+ {id:'bishop_holy_symbol',name:'主教－神聖祈禱（自身）',value:25,defaultEnabled:false,editable:true},
+ {id:'other',name:'其他排除傷害',value:0,defaultEnabled:false,editable:true}
+]
+const adStats={attack:'攻擊力（+）',damage:'傷害 %'}
+const adKey=(side,k)=>side?side+k[0].toUpperCase()+k.slice(1):k
+function adField(k,name,value=0,integer=false){
+ return `<input id="ad-${k}" aria-label="${name}" inputmode="${integer?'numeric':'decimal'}" value="${value}" autocomplete="off">`
+}
+function adPage(){
+ const row=k=>`<span>${adStats[k]}</span>${['old','new'].map(side=>adField(adKey(side,k),(side==='old'?'既有':'洗新的')+adStats[k],0,k==='attack')).join('')}`
+ return `<section id="ad">
+ <p>把攻擊力洗成傷害，輸出會變多少？輸入面板與詞條即可比較。</p>
+ <div class="ad-layout"><div>
+ <div class="panel"><h2>目前角色屬性</h2>
+ <div class="ad-two"><label>攻擊力（+）${adField('attack','目前固定攻擊力','887,972',true)}</label>
+ <label>傷害 % ${adField('damage','目前傷害',873.8)}</label></div>
+ <small>請輸入遊戲內攻擊力詳細資訊中，目前持有的能力值「+」欄位數字。傷害請填六角水晶項鍊尚未發動時的面板值。</small>
+ <p>目前面板已包含既有裝備或旅程屬性，不需要自行扣除。</p>
+ <div class="bar"><button id="ad-example">載入範例</button><button id="ad-reset">全部重設</button></div></div>
+ <div class="panel"><h2>額外效果</h2>
+ <div class="ad-options">
+ <label><input type="checkbox" id="ad-enabled"> 六角水晶項鍊<span id="ad-count"></span></label>
+ <label><input type="checkbox" id="ad-job"> 職業特殊加成</label></div>
+ <div id="ad-settings" hidden>
+ <details><summary>調整六角增幅與層數</summary>
+ <div class="ad-two"><label>每層傷害增幅 % ${adField('rate','每層傷害增幅',27)}</label><label>疊加層數<select id="ad-layers"><option>1</option><option>2</option><option selected>3</option></select></label></div>
+ </details>
+ <small>部分公會及職業技能提供的傷害不會受到六角水晶項鍊放大。請依實際狀況勾選排除來源。</small>
+ ${adSources.map(s=>`<div class="bar"><label><input type="checkbox" id="ad-${s.id}" ${s.defaultEnabled?'checked':''}> ${s.name}</label><span>${s.editable?adField(s.id+'Value',s.name,s.value):s.value}%</span></div>`).join('')}
+ <small>公會技能－傷害在公會內容不生效。排除來源已含在面板內，只影響六角額外加成。</small>
+ <div id="ad-breakdown" class="ad-info"></div></div>
+ <div id="ad-profession" hidden><h3>主教 · 神聖之光</h3>
+ <small>請輸入角色屬性列表中目前顯示的最終防禦力，無須再輸入防禦力詳情中的固定數值及百分比。</small>
+ <div class="ad-two"><label>最終防禦力${adField('defense','最終防禦力','82,271',true)}</label><label>轉智力比例 % ${adField('light','轉智力比例',14.1)}</label></div>
+ <div id="ad-bonus" class="ad-info"></div>
+ <small>玩家實測推導，每 1 智力增加 1 固定攻擊力。若攻擊力「+」已包含這份加成，請關閉此選項。</small></div></div>
+ <div class="panel"><h2>裝備／旅程屬性比較</h2>
+ <div class="ms-fields"><span>屬性</span><b>既有</b><b>洗新的</b>${Object.keys(adStats).map(row).join('')}</div>
+ <p>既有填目前裝備或旅程提供的屬性，洗新的填準備替換的屬性。系統會自動扣舊、加新，空白視為 0。</p>
+ <button id="ad-clear">清除比較</button></div></div>
+ <div class="ad-outcome">
+ <div id="ad-summary" aria-live="polite"></div>
+ <div id="ad-results"></div>
+ </div></div>
+ <div class="panel"><h2>等效屬性換算</h2><small>依目前角色及啟用效果換算。傷害皆可參與六角放大。</small>
+ <div id="ad-ratios" class="ad-info"></div>
+ <div class="ad-two"><label>輸入固定攻擊力${adField('convertAttack','換算固定攻擊力','1,000',true)}<output id="ad-toDamage"></output></label>
+ <label>輸入傷害 % ${adField('convertDamage','換算傷害',1)}<output id="ad-toAttack"></output></label></div>
+ <div id="ad-table"></div></div>
+ <div id="ad-balance" class="panel" hidden></div>
+ <details id="ad-work"><summary>詳細計算公式</summary><div id="ad-steps"></div></details>
+ ${adFacts()}</section>`
+}
+
+const adFmt=(n,d=6,min=0)=>n.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:min})
+const adPct=n=>adFmt(n)+'%'
+const adGain=n=>Math.abs(n)<0.00005?'0.0000%':(n>0?'+':'')+adFmt(n,4,4)+'%'
+function adSteps(b,a,old,next,settings,change){
+ const f=adFmt,h=settings.hex
+ const lines=[`固定攻擊力：${f(b.attack)} − ${f(old.attack)} + ${f(next.attack)} = ${f(a.attack)}`,
+  `原始傷害：${adPct(b.damage)} − ${adPct(old.damage)} + ${adPct(next.damage)} = ${adPct(a.damage)}`]
+ if(settings.job)lines.push(`職業額外攻擊力：${f(settings.defense)} × ${adPct(settings.light)} = ${f(b.bonusAttack)}，替換前後均加上此值。`)
+ for(const [label,r] of [['目前',b],['洗新後',a]]){
+  if(h)lines.push(`${label}六角額外傷害：(${f(r.damage)} − ${f(r.excluded)}) × ${adPct(h.rate)} × ${h.layers} = ${adPct(r.bonus)}，有效傷害 ${adPct(r.effective)}`)
+  const attack=settings.job?'('+f(r.attack)+' + '+f(r.bonusAttack)+')':f(r.attack)
+  lines.push(`${label}相對輸出：${attack} × (100 + ${f(r.effective)}) ≈ ${f(r.output)}`)
+ }
+ lines.push(`整體變化：(${f(a.output)} ÷ ${f(b.output)} − 1) × 100% ≈ ${adGain(change)}`)
+ return '<p>'+lines.join('</p><p>')+'</p>'
+}
+function adResults(el,result,settings,old,next){
+ const {before:b,after:a,change,attackGain,damageGain,equivalentAttack:eq,requiredAttack,requiredDamage}=result
+ const f=adFmt,job=settings.job,h=settings.hex,g=adGain
+ el('bonus').textContent=job?'額外智力 '+f(b.bonusAttack)+' · 額外固定攻擊力 '+f(b.bonusAttack):''
+ el('breakdown').innerHTML=h?`面板 ${adPct(b.damage)} − 排除 ${adPct(b.excluded)} ＝ 可放大 ${adPct(b.eligible)}<br>六角額外 ${adPct(b.bonus)} · 有效傷害 <b>${adPct(b.effective)}</b><br>遊戲面板 ${f(b.panel,1,1)}%`:''
+ const summary=el('summary')
+ summary.className='ms-summary '+(change>0?'good':change<0?'ad-bad':'')
+ const tiny=change!==0&&Math.abs(change)<0.00005
+ summary.innerHTML='<div>預估整體輸出變化<strong>'+(tiny?(change>0?'提升':'降低')+'不到 0.00005%':g(change))+'</strong></div><b>'+(change>0?'變強，建議採用洗新屬性。':change<0?'變弱，建議保留既有屬性。':'兩者效益相同。')+'</b>'
+ const rows=[]
+ function row(label,key,percent=false){
+  const format=percent?adPct:v=>f(v),delta=a[key]-b[key]
+  const diff=Math.abs(delta)<5e-7?'0':(delta>0?'+':'')+f(delta)
+  rows.push(`<tr><th scope="row">${label}</th><td>${format(b[key])}</td><td>${format(a[key])}</td><td>${diff}${percent?' <span>百分點</span>':''}</td></tr>`)
+ }
+ row('固定攻擊力','attack')
+ if(job){row('職業額外攻擊力','bonusAttack');row('有效固定攻擊力','adjustedAttack')}
+ row('原始傷害','damage',true)
+ if(h){row('六角額外傷害','bonus',true);row('有效傷害','effective',true)}
+ el('results').innerHTML=`<div class="panel"><table class="ad-detail"><thead><tr><th>項目</th><th>目前</th><th>洗新後</th><th>差異</th></tr></thead><tbody>${rows.join('')}
+ <tr><th scope="row">相對輸出指數</th><td>100</td><td>${f(100+change,4,4)}</td><td>${g(change)}</td></tr></tbody></table>
+ <div class="bar"><span>攻擊力效益 <b>${g(attackGain)}</b></span><span>傷害效益 <b>${g(damageGain)}</b></span><span>整體輸出 <b>${g(change)}</b></span></div></div>`
+ el('balance').hidden=!old.attack&&!old.damage
+ el('balance').innerHTML=`<h2>損益平衡點</h2>扣除既有詞條後，選擇其中一種屬性即可持平。<div class="ad-two ad-info"><div>純固定攻擊力<br><b>至少 ${f(requiredAttack)}</b></div><div>純傷害<br><b>${requiredDamage===null?'無法達成':'至少 '+f(requiredDamage,1,1)+'%'}</b></div></div>`
+ el('work').hidden=false
+ el('steps').innerHTML=adSteps(b,a,old,next,settings,change)
+ el('ratios').innerHTML=`傷害 1% ≈ 固定攻擊力 ${f(eq,4)}<br>固定攻擊力 1,000 ≈ 傷害 ${f(1000/eq,4,4)}%<br>固定攻擊力 10,000 ≈ 傷害 ${f(10000/eq,4,4)}%`
+ el('table').innerHTML='<table><thead><tr><th>傷害</th><th>等效固定攻擊力</th></tr></thead><tbody>'+[1,5,10,15,20,25,30,50].map(n=>`<tr><td>${n}%</td><td>${f(n*eq,4)}</td></tr>`).join('')+'</tbody></table>'
+}
+
+function mountAd(){
+ const root=$('ad'),el=k=>$('ad-'+k)
+ const keys=Object.keys(adStats)
+ const comparisons=['old','new'].flatMap(side=>keys.map(k=>adKey(side,k)))
+ function read(k){
+  const input=el(k),raw=input.value.trim(),integer=input.inputMode==='numeric'
+  if(!raw&&comparisons.includes(k))return 0
+  if(raw.length>64){
+   input.setAttribute('aria-invalid','true')
+   throw Error(input.getAttribute('aria-label')+'數值過長，請確認輸入。')
+  }
+  const valid=integer?/^(?:\d+|\d{1,3}(?:,\d{3})+)$/:/^(?:(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d*)?|\.\d+)$/
+  const n=Number(raw.replaceAll(',',''))
+  if(!valid.test(raw)||n>Number.MAX_SAFE_INTEGER||(!n&&/[1-9]/.test(raw))){
+   input.setAttribute('aria-invalid','true')
+   throw Error(input.getAttribute('aria-label')+'請輸入有效的非負'+(integer?'整數':'數字')+'。')
+  }
+  return n
+ }
+ function update(){
+  root.querySelectorAll('[aria-invalid]').forEach(i=>i.removeAttribute('aria-invalid'))
+  const enabled=el('enabled').checked,layers=Number(el('layers').value)
+  const job=el('job').checked?'bishop':null
+  el('settings').hidden=!enabled
+  el('profession').hidden=!job
+  el('count').textContent=layers===3?'（滿3層）':'（'+layers+'層）'
+  for(const s of adSources)if(s.editable)el(s.id+'Value').disabled=!el(s.id).checked
+  try{
+   const hex=enabled?{rate:read('rate'),layers,excluded:adSources.filter(s=>el(s.id).checked).map(s=>s.editable?read(s.id+'Value'):s.value)}:null
+   const settings=job?{hex,job,defense:read('defense'),light:read('light')}:{hex}
+   const collect=side=>Object.fromEntries(keys.map(k=>[k,read(adKey(side,k))]))
+   const current=collect(''),old=collect('old'),next=collect('new')
+   const result=adCalc(current,old,next,settings)
+   adResults(el,result,settings,old,next)
+   const eq=result.equivalentAttack
+   for(const [key,out,convert] of [['convertAttack','toDamage',n=>'≈ 傷害 '+adFmt(n/eq,4,4)+'%'],['convertDamage','toAttack',n=>'≈ 固定攻擊力 '+adFmt(n*eq,4)]]){
+    try{el(out).textContent=convert(read(key))}catch(e){el(out).textContent=e.message}
+   }
+  }catch(e){
+   el('summary').className='ms-summary ad-bad'
+   el('summary').textContent=e.message
+   el('work').hidden=true
+   el('balance').hidden=true
+   for(const k of ['bonus','breakdown','results','steps','ratios','table','toDamage','toAttack'])el(k).textContent=''
+  }
+ }
+ root.oninput=e=>{e.stopPropagation();update()}
+ root.addEventListener('focusout',e=>{
+  const i=e.target
+  if(!i.matches('input[inputmode]')||!i.value.trim()||i.hasAttribute('aria-invalid'))return
+  try{
+   read(i.id.slice(3))
+   const [int,decimal]=i.value.trim().replaceAll(',','').split('.')
+   i.value=adFmt(Number(int))+(decimal?'.'+decimal:'')
+  }catch{}
+ })
+ el('clear').onclick=()=>{comparisons.forEach(k=>el(k).value=0);update()}
+ function reset(example){
+  root.querySelectorAll('input').forEach(i=>{
+   if(i.type==='checkbox')i.checked=i.defaultChecked
+   else i.value=i.defaultValue
+  })
+  el('layers').value=3
+  if(example){el('oldAttack').value='10,000';el('newDamage').value=20}
+  else for(const k of ['attack','damage'])el(k).value=''
+  update()
+ }
+ el('reset').onclick=()=>reset(false)
+ el('example').onclick=()=>reset(true)
+ update()
+}
+
+// 收集所有啟用中的數值，按實際小數位取得共同單位，避免截斷及持平時跨過臨界值。
+function adScale(values){
+ const parts=values.map(n=>{
+  if(!Number.isFinite(n)||n<0||n>Number.MAX_SAFE_INTEGER)throw Error('傷害、排除傷害與增幅請輸入有效的非負數值。')
+  const [m,e='0']=String(n).split('e')
+  return [BigInt(m.replace('.','')),(m.split('.')[1]||'').length-Number(e)]
+ })
+ const digits=Math.max(0,...parts.map(([,d])=>d))
+ return {q:10n**BigInt(digits),scaled:parts.map(([m,d])=>m*10n**BigInt(digits-d))}
+}
+function adRatio(n,d){
+ const result=Number(n/d)+Number(n%d)/Number(d)
+ if(!Number.isFinite(result)||!Number.isFinite(Number(d)))throw Error('數值或小數位過大，請調整輸入。')
+ return result
+}
+
+// 職業只提供替換前後相同的固定加成。轉換倍率與六角增幅共用小數精度。
+const adJobEngines={
+ bishop:{
+  rate:settings=>settings.light,
+  bonus(settings,rate){
+   if(!Number.isSafeInteger(settings.defense)||settings.defense<0)throw Error('最終防禦力請輸入非負整數。')
+   return BigInt(settings.defense)*rate
+  }
+ }
+}
+function adHex(d,{rate,layers,excluded,p}){
+ const eligible=d-excluded
+ if(eligible<0n)throw Error('六角排除傷害與既有可替換傷害合計不得超過面板傷害。')
+ const perLayer=eligible*rate,bonus=perLayer*layers,effective=d*p+bonus
+ return {excluded,eligible,perLayer,bonus,effective}
+}
+function adCharacter(attack,damage,ctx){
+ const {p,bonusAttack}=ctx
+ const hex=adHex(damage,ctx)
+ const adjustedAttack=attack*p+bonusAttack // 分母 p
+ const factor=p*p+hex.effective // 100 + 有效傷害，分母 q × p
+ return {attack,damage,bonusAttack,adjustedAttack,...hex,factor,output:adjustedAttack*factor}
+}
+function adSnapshot(r,{q,p}){
+ const unit=q*p
+ return {attack:Number(r.attack),damage:adRatio(r.damage,q),bonusAttack:adRatio(r.bonusAttack,p),
+  adjustedAttack:adRatio(r.adjustedAttack,p),excluded:adRatio(r.excluded,q),eligible:adRatio(r.eligible,q),
+  perLayer:adRatio(r.perLayer,unit),bonus:adRatio(r.bonus,unit),effective:adRatio(r.effective,unit),
+  panel:adRatio(r.effective*10n/unit,10n),output:adRatio(r.output,p*unit)}
+}
+function adBreakEven(before,remaining,{q,p,rate,layers}){
+ // 移除既有詞條後的輸出缺口，分別除以每點固定攻擊力或每 0.1% 傷害的貢獻。
+ const gap=before.output-remaining.output
+ const ceil=(n,d)=>(n+d-1n)/d
+ const gainPerDamage=q*(p+rate*layers)
+ return {
+  equivalentAttack:adRatio(before.adjustedAttack*gainPerDamage,p*before.factor),
+  requiredAttack:adRatio(ceil(gap,p*remaining.factor),1n),
+  requiredDamage:remaining.adjustedAttack?adRatio(ceil(gap*10n,remaining.adjustedAttack*gainPerDamage),10n):null
+ }
+}
+function adCalc(stats,old={},newStats={},settings={}){
+ const {hex}=settings
+ const job=settings.job?adJobEngines[settings.job]:null
+ if(settings.job&&!job?.bonus)throw Error('請選擇支援的職業。')
+ const attacks=[stats.attack,old.attack??0,newStats.attack??0]
+ if(!attacks.every(n=>Number.isSafeInteger(n)&&n>=0))throw Error('固定攻擊力請輸入非負整數。')
+ const [attack,oldAttack,newAttack]=attacks.map(BigInt)
+ if(!attack)throw Error('目前固定攻擊力必須大於 0。')
+ if(oldAttack>attack)throw Error('既有固定攻擊力不得超過目前面板。')
+ const afterAttack=attack-oldAttack+newAttack
+ if(afterAttack>BigInt(Number.MAX_SAFE_INTEGER))throw Error('洗新後固定攻擊力過大。')
+ if(hex&&![1,2,3].includes(hex.layers))throw Error('六角層數請選擇 1 至 3 層。')
+ const {q,scaled}=adScale([stats.damage,old.damage??0,newStats.damage??0,job?job.rate(settings):0,
+  hex?hex.rate:0,...(hex?.excluded||[])])
+ const [damage,oldDamage,newDamage,jobRate,rate,...sources]=scaled
+ if(oldDamage>damage)throw Error('既有傷害不得超過目前面板。')
+ const ctx={q,p:100n*q,bonusAttack:job?job.bonus(settings,jobRate):0n,
+  rate,layers:BigInt(hex?hex.layers:0),excluded:sources.reduce((sum,n)=>sum+n,0n)}
+ const before=adCharacter(attack,damage,ctx)
+ const remaining=adCharacter(attack-oldAttack,damage-oldDamage,ctx)
+ const after=adCharacter(afterAttack,remaining.damage+newDamage,ctx)
+ const change=(x,y)=>adRatio((y-x)*100n,x)
+ return {before:adSnapshot(before,ctx),after:adSnapshot(after,ctx),change:change(before.output,after.output),
+  attackGain:change(before.adjustedAttack,after.adjustedAttack),damageGain:change(before.factor,after.factor),
+  ...adBreakEven(before,remaining,ctx)}
+}
+
+function adFacts(){
+ const guide='<a href="https://maplestoryidle.nexon.com/tw/guide">NEXON 官方指南・屬性百科</a>'
+ return `<details id="ad-facts" class="panel"><summary>💡 Fun Facts｜你可能不知道的遊戲機制</summary>
+ <details><summary>攻擊力的「+」和「%」怎麼算？</summary>
+ <p><b>官方機制</b>　合計攻擊力＝固定攻擊力 ×（1 ＋ 攻擊力百分比 ÷ 100）。百分比代表額外增幅，所以要保留原本的 100%。詳見 ${guide}。</p>
+ <p><b>玩家實測</b>　面板增幅為 24,886.1% 時，倍率為 249.861。遊戲以億、萬顯示合計時會省略萬以下的數字。</p>
+ <p>887,972 × 249.861 ＝ 221,869,571.892<br>面板顯示 2億2186萬</p>
+ <p>872,478 × 249.861 ＝ 217,998,225.558<br>面板顯示 2億1799萬</p></details>
+ <details><summary>為什麼不用填攻擊力百分比？</summary>
+ <p><b>玩家推導</b>　把有效固定攻擊力記為 A、有效傷害百分比記為 D。面板和技能的攻擊倍率相乘得到 M。</p>
+ <p>洗新後與原本的輸出比為<br>[A₂ × M × (100 ＋ D₂)] ÷ [A₁ × M × (100 ＋ D₁)]。<br>兩邊的 M 相同，約分後只剩<br>[A₂ × (100 ＋ D₂)] ÷ [A₁ × (100 ＋ D₁)]。</p>
+ <p>無論 M 多大，只要其他乘區也不變，就能這樣比較。若替換會改變攻擊力百分比、技能倍率，或倍率結算後還要另加固定攻擊力，這套簡化公式就不適用。</p></details>
+ <details><summary>面板和技能都加 20%，效果差多少？</summary>
+ <p><b>官方機制</b>　技能提供的攻擊力百分比會在面板合計攻擊力算出後套用。</p>
+ <p><b>玩家推導</b>　固定攻擊力 872,478、面板增幅 24,886.1%，其他條件不變。</p>
+ <p>面板多 20 個百分點，倍率從 249.861 變成 250.061。合計約 218,172,721，輸出提升約 <b>0.0800%</b>。</p>
+ <p>若技能獨立乘上 1.2，攻擊力約 261,597,871，輸出提升 <b>20%</b>。若已有同類加成且採加算，效益會降低。例如原有 50%，加到 70% 時，提升為 1.7 ÷ 1.5 − 1，約 13.33%。</p></details>
+ <details><summary>六角水晶項鍊每層都加一樣多嗎？</summary>
+ <p><b>玩家實測</b>　面板傷害 873.8%，其中公會技能的 10% 不受放大。</p>
+ <table><thead><tr><th>層數</th><th>推導傷害</th><th>面板實測</th></tr></thead><tbody>
+ <tr><td>0</td><td>873.8%</td><td>873.8%</td></tr>
+ <tr><td>1</td><td>1,107.026%</td><td>1,107.0%</td></tr>
+ <tr><td>2</td><td>1,340.252%</td><td>1,340.2%</td></tr>
+ <tr><td>3</td><td>1,573.478%</td><td>1,573.4%</td></tr></tbody></table>
+ <p><b>玩家推導</b>　每層使用同一個基數，增加 (873.8 − 10) × 27% ＝ 233.226 個百分點。滿層為 873.8 ＋ 233.226 × 3 ＝ 1,573.478%，面板截到小數一位。</p>
+ <p>多洗出 10% 可放大的傷害，滿層就多 10 × (1 ＋ 0.27 × 3) ＝ <b>18.1 個百分點</b>。公會技能「傷害」和主教「神聖祈禱」仍計入原始面板，只有放大時才排除。其他職業可能也有類似技能。</p></details>
+ <details><summary>為什麼主教的防禦力能增加攻擊力？</summary>
+ <p><b>玩家實測</b>　這位主教的「神聖之光」把防禦力的 14.1% 轉為額外智力，每 1 點智力增加 1 點固定攻擊力。</p>
+ <p><b>玩家推導</b>　各階段防禦力捨去小數後，都與實測相符。</p>
+ <p>基礎防禦力含 49% 增幅<br>35,532 × 1.49 → 52,942</p>
+ <p>村莊有聖靈守護 37.6%<br>52,942 × 1.376 → 72,848</p>
+ <p>章節狩獵再加魔心防禦 17.8%<br>52,942 × 1.554 → 82,271</p>
+ <p>最終防禦力已反映生效中的技能，直接使用 82,271 × 14.1% ＝ <b>11,600.211</b> 點額外智力即可。這筆加值會改變固定攻擊力的基礎，若已算進「+」欄就別再加一次。</p></details>
+ <details><summary>主教全技能開啟後，攻擊力能對上面板嗎？</summary>
+ <p><b>玩家實測</b>　固定攻擊力 887,972，面板增幅 24,886.1%。全技能開啟後顯示 <b>4億2978萬</b>。</p>
+ <table><thead><tr><th>技能</th><th>攻擊力增加</th></tr></thead><tbody>
+ <tr><td>魔心防禦</td><td>17.8%</td></tr>
+ <tr><td>群體治癒</td><td>15.5%</td></tr>
+ <tr><td>群體治癒－攻擊力精通</td><td>8%</td></tr>
+ <tr><td>天使祝福</td><td>24.8%</td></tr>
+ <tr><td>聖十字魔法盾</td><td>25.1%</td></tr>
+ <tr><td>合計</td><td>91.2%</td></tr></tbody></table>
+ <p><b>玩家推導</b>　假設技能加算，先忽略神聖之光。887,972 × 249.861 × 1.912 ≈ 424,214,621。</p>
+ <p>加入防禦力轉智力後，(887,972 ＋ 82,271 × 14.1%) × 249.861 × 1.912 ≈ 429,756,439，推估顯示 4億2975萬。比實測顯示下限 429,780,000 低約 0.0055%，可解釋大部分差距。</p>
+ <p><b>尚待驗證</b>　技能疊加順序、群體治癒精通是否獨立加算、隱藏小數精度與神聖之光套用階段都未確定。曾反推的 14.16% 只是研究假設，模擬器預設採技能顯示的 14.1%。</p></details>
+ <details><summary>這些公式有多可靠？資料從哪裡來？</summary>
+ <p><b>官方機制</b>　基本屬性與倍率說明可查閱 ${guide}。</p>
+ <p><b>玩家實測</b>　來自玩家記錄的技能數值與遊戲面板，面板會省略部分位數。</p>
+ <p><b>玩家推導</b>　用實測數字驗算的模型，包括六角疊層和神聖之光換算。</p>
+ <p><b>尚待驗證</b>　現有資料還不足以確定的細節。遊戲改版可能改變技能效果與計算方式。</p></details>
+ </details>`
+}
+
 
 // 將所有十進位輸入放到同一尺度，只在合計時整除。
 function simulateStats(raw){
@@ -1946,19 +2314,19 @@ function expExample(title,note,base,bonus,steps){
 }
 function render(){
  const navbtn=i=>'<button class="'+(i===tab?'on ':'')+(label[i].startsWith('聖誕')?'special':'')+'" aria-pressed="'+(i===tab)+'" onclick="go('+i+')">'+label[i]+'</button>'
- $('nav').innerHTML='<b>玩家工具</b>'+[7,0,1,2,3,4,5,expTab,raidTab,statTab].map(navbtn).join('')
+ $('nav').innerHTML='<b>玩家工具</b>'+[7,0,1,2,3,4,5,expTab,raidTab,statTab,adTab].map(navbtn).join('')
  $('shops').innerHTML='<b>遊戲商店</b>'+stores.map((_,j)=>navbtn(j+8)).join('')
  $('shopMenu').innerHTML='<option value="">選擇商店</option>'+stores.map((n,j)=>'<option value="'+(j+8)+'" '+(tab===j+8?'selected':'')+'>'+n+'</option>').join('')
  $('filters').style.display=tab?'none':'flex'
  $('ref').parentElement.hidden=tab>=5&&tab!==6
  $('back').innerHTML=history.state?.from!=null?'<button onclick="history.back()">← 回到'+label[history.state.from]+'</button>':''
  let t='',z=$('item').value
- const guide=tab===expTab||tab===raidTab||tab===statTab
+ const guide=tab===expTab||tab===raidTab||tab===statTab||tab===adTab
  document.querySelector('main>.bar').style.display=guide?'none':''
  document.querySelector('main>details').hidden=guide
  document.querySelector('h1').textContent=document.title='楓之谷放置版 · '+(guide?label[tab]:'商城比價')
  document.querySelector('header p').hidden=guide
- if(tab===statTab)t=statPage();else if(tab===raidTab)t=raidPage();else if(tab===expTab)t=expPage();else if(tab>=8)t=storePage(tab);else if(tab===7){
+ if(tab===adTab)t=adPage();else if(tab===statTab)t=statPage();else if(tab===raidTab)t=raidPage();else if(tab===expTab)t=expPage();else if(tab>=8)t=storePage(tab);else if(tab===7){
  t='<h2>道具均價與估值</h2><p>每件值多少藍鑽？點道具看哪裡買最便宜。均價'+($('event').checked?'包含':'排除')+'活動，不含大量與無限供應。缺均價時，卡片會標出替代來源。</p><input id=gq placeholder="搜尋道具" aria-label="搜尋道具"><div class=grid>'+[...names].sort((a,b)=>!!mean({z:b})-!!mean({z:a})).map(n=>{let v=mean({z:n});return '<a class=tile data-name="'+n+'" href="#item-'+encodeURIComponent(n)+'">'+icon(n)+n+'<small style="color:#006556;background:#dcf6ef;padding:2px 8px;border-radius:8px">'+value(n).kind+'</small>'+(v?'<strong>'+pretty(v)+' 藍鑽</strong><small>NT$ '+pretty(v*(+$('rate').value>0?+$('rate').value:3300)/150000)+' ／件</small>':'<small>暫無限購均價</small><small>查看購買管道 →</small>')+'</a>'}).join('')+'</div><p id=empty hidden>找不到符合的道具</p>'
  }else if(!tab){
  let list=rows.filter(x=>(!$('item').selectedIndex||x.z===z)&&(!$('shop').selectedIndex||x.s===$('shop').value)&&(!$('currency').selectedIndex||x.c===$('currency').value)&&(x.n+x.z).includes($('query').value.trim().replaceAll('卷','券').replace('券軸','卷軸')))
@@ -1998,6 +2366,7 @@ function render(){
  }
  $('out').innerHTML=t
  if(tab===statTab)mountStats()
+ if(tab===adTab)mountAd()
  if(!tab){
  document.querySelectorAll('#out tbody tr').forEach((tr,i)=>{let g=gap(active[i]);if(Math.abs(g)>1e-9)tr.className=g<0?'low':'high'})
  document.querySelectorAll('#out th')[col]?.setAttribute('aria-sort',dir>0?'ascending':'descending')
